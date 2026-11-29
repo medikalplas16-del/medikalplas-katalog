@@ -1,23 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedikalPlas Bursa | Katalog</title>
+<title>MedikalPlas Bursa | Ürün Kataloğu</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f6fa;color:#17243a}
-header{background:linear-gradient(135deg,#123d72,#087bb9);color:white;padding:28px 15px;text-align:center}
-header h1{margin:0}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#243247}
+header{background:linear-gradient(135deg,#123d72,#087bb9);color:white;padding:28px 16px;text-align:center}
+header h1{margin:0 0 10px}
 .container{max-width:1100px;margin:auto;padding:18px}
 input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:20px}
 h2{color:#174a78}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:white;padding:18px;border-radius:14px;box-shadow:0 3px 10px #00000010}
-.card h3{color:#14558a;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:white;padding:16px;border-radius:16px;box-shadow:0 3px 12px #00000010}
+.card h3{color:#14558a}
 .card p{line-height:1.5;color:#566579}
-.btn{display:inline-block;background:#159447;color:white;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.product img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:10px}
+.btn{display:block;background:#159447;color:white;padding:13px;border-radius:10px;text-decoration:none;font-weight:bold;text-align:center;margin-top:12px}
 footer{background:#123d72;color:white;text-align:center;padding:25px;margin-top:30px}
 </style>
 </head>
@@ -30,22 +30,47 @@ footer{background:#123d72;color:white;text-align:center;padding:25px;margin-top:
 </header>
 
 <div class="container">
-<input id="search" placeholder="Ürün veya kategori ara..." oninput="ara()">
+<input id="ara" placeholder="Ürün veya kategori ara..." oninput="ara()">
 
-<h2>Ürün Kategorileri</h2>
-<div class="grid" id="liste"></div>
+<h2>Hasta Altı Bezleri ve İnkontinans Ürünleri</h2>
+<p>Hasta altı bezleri, emici külotlar ve inkontinans ürünleri.</p>
+
+<div class="grid" id="urunler">
+
+<div class="card product">
+<img src="IMG-20261125-WA0041.jpg" alt="Freshlife Yetişkin Hasta Bezi">
+<h3>Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet</h3>
+<a class="btn" href="https://wa.me/905559962017?text=Freshlife%20Yeti%C5%9Fkin%20Hasta%20Bezi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank">WhatsApp'tan Bilgi Al</a>
+</div>
+
+<div class="card product">
+<img src="IMG-20261125-WA0016.jpg" alt="Freshlife Emici Külot">
+<h3>Freshlife Emici Külot – L Büyük Boy, 30 adet</h3>
+<a class="btn" href="https://wa.me/905559962017?text=Freshlife%20Emici%20K%C3%BClot%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank">WhatsApp'tan Bilgi Al</a>
+</div>
+
+<div class="card product">
+<img src="IMG-20261125-WA0017.jpg" alt="Sleepy Medical Super 3">
+<h3>Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet</h3>
+<a class="btn" href="https://wa.me/905559962017?text=Sleepy%20Medical%20Hasta%20Bezi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank">WhatsApp'tan Bilgi Al</a>
+</div>
+
+</div>
+
+<h2>Diğer Ürün Kategorilerimiz</h2>
+<div class="grid" id="kategoriler"></div>
+
 </div>
 
 <footer>
-<strong>MedikalPlas Bursa</strong><br><br>
+<strong>MedikalPlas Bursa</strong><br>
 Sağlıkta Yanınızdayız!<br>
-0224 222 32 47<br><br>
+0224 222 32 47<br>
 <a style="color:white" href="https://wa.me/905559962017">WhatsApp ile İletişim</a>
 </footer>
 
 <script>
-const kategoriler=[
-"Hasta Altı Bezleri ve İnkontinans Ürünleri",
+const liste=[
 "Yara Bakım ve Pansuman Ürünleri",
 "Ortopedik Ürünler",
 "Varis ve Venöz Dolaşım Ürünleri",
@@ -65,8 +90,8 @@ const kategoriler=[
 "Damar Yolu ve İnfüzyon Ürünleri",
 "Üroloji Ürünleri",
 "Ostomi Ürünleri",
-" Cerrahi ve Steril Ürünler",
-"Hijyen ve Dezenfeksiyon",
+"Cerrahi ve Steril Ürünler",
+" Hijyen ve Dezenfeksiyon",
 "İlk Yardım Ürünleri",
 "Fizik Tedavi ve Rehabilitasyon",
 "Termal ve Sıcak-Soğuk Uygulama Ürünleri",
@@ -84,43 +109,22 @@ const kategoriler=[
 "Tıbbi Atık ve Çevre Güvenliği"
 ];
 
-const urunler=[
-"Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet",
-"Freshlife Emici Külot – L Büyük Boy, 30 adet",
-"Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet"
-];
-
-function whatsapp(metin){
-return "https://wa.me/905559962017?text="+encodeURIComponent(metin);
-}
+const alan=document.getElementById("kategoriler");
+liste.forEach(k=>{
+alan.innerHTML+=`
+<div class="card">
+<h3>${k}</h3>
+<p>Bu kategorideki ürünler hakkında bilgi almak için bize ulaşabilirsiniz.</p>
+<a class="btn" href="https://wa.me/905559962017?text=${encodeURIComponent(k+" hakkında bilgi almak istiyorum")}" target="_blank">WhatsApp'tan Bilgi Al</a>
+</div>`;
+});
 
 function ara(){
-const q=document.getElementById("search").value.toLocaleLowerCase("tr");
-render(q);
-}
-
-function render(q=""){
-const liste=document.getElementById("liste");
-liste.innerHTML="";
-
-kategoriler.filter(k=>k.toLocaleLowerCase("tr").includes(q))
-.forEach(k=>{
-let html="<div class='card'><h3>"+k+"</h3>";
-
-if(k==="Hasta Altı Bezleri ve İnkontinans Ürünleri"){
-html+="<p>Hasta altı bezleri, emici külotlar ve inkontinans ürünleri.</p>";
-urunler.forEach(u=>{
-html+="<div style='border-top:1px solid #eee;padding-top:12px;margin-top:12px'><strong>"+u+"</strong><p><a class='btn' href='"+whatsapp(u+" hakkında bilgi almak istiyorum")+"'>WhatsApp'tan Bilgi Al</a></p></div>";
-});
-}else{
-html+="<p>Bu kategorideki ürünler hakkında bilgi almak için bize ulaşabilirsiniz.</p>";
-html+="<a class='btn' href='"+whatsapp(k+" hakkında bilgi almak istiyorum")+"'>WhatsApp'tan Bilgi Al</a>";
-}
-html+="</div>";
-liste.innerHTML+=html;
+const q=document.getElementById("ara").value.toLowerCase();
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
 });
 }
-render();
 </script>
 </body>
 </html>
