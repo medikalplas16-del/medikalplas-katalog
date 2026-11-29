@@ -1,1 +1,300 @@
+<!DOCTYPE html>  <html lang="tr">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>MedikalPlas Bursa - Ürün Kataloğu</title>  <style>  
+body {  
+  margin: 0;  
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;  
+  background: #f3f6fa;  
+  color: #222;  
+}  
+header {  
+  background: #123c72;  
+  color: white;  
+  padding: 20px 15px;  
+  text-align: center;  
+}  
+header h1 { margin: 0; font-size: 24px; }  
+header p { margin: 6px 0 0; font-size: 14px; opacity: 0.9; }  
+.container {  
+  padding: 15px;  
+  max-width: 1100px;  
+  margin: auto;  
+}  
+#search {  
+  width: 100%;  
+  padding: 14px;  
+  box-sizing: border-box;  
+  border: 1px solid #ccc;  
+  border-radius: 10px;  
+  font-size: 16px;  
+  margin-bottom: 15px;  
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);  
+}  
+.grid {  
+  display: grid;  
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));  
+  gap: 15px;  
+}  
+.card {  
+  background: white;  
+  border-radius: 12px;  
+  padding: 14px;  
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);  
+  display: flex;  
+  flex-direction: column;  
+  justify-content: space-between;  
+}  
+.card img {  
+  width: 100%;  
+  height: 220px;  
+  object-fit: contain;  
+  background: white;  
+  margin-bottom: 10px;  
+  border-radius: 6px;  
+}  
+.badge {  
+  display: inline-block;  
+  background: #e6eef8;  
+  color: #123c72;  
+  font-size: 12px;  
+  font-weight: bold;  
+  padding: 4px 8px;  
+  border-radius: 6px;  
+  margin-bottom: 8px;  
+}  
+.card h3 {  
+  font-size: 16px;  
+  margin: 0 0 6px 0;  
+  line-height: 1.4;  
+}  
+.card p {  
+  color: #666;  
+  font-size: 13px;  
+  margin: 0 0 12px 0;  
+}  
+.btn {  
+  display: block;  
+  background: #128c50;  
+  color: white;  
+  text-decoration: none;  
+  text-align: center;  
+  padding: 12px;  
+  border-radius: 9px;  
+  font-weight: bold;  
+  font-size: 15px;  
+}  
+.btn:hover {  
+  background: #0e6f3f;  
+}  
+footer {  
+  text-align: center;  
+  padding: 25px 15px;  
+  color: #555;  
+  font-size: 14px;  
+}  
+</style>  </head>  <body>  <header>  
+  <h1>MedikalPlas Bursa</h1>  
+  <p>Sağlıkta Yanınızdayız! • Ürün Kataloğu</p>  
+</header>  <div class="container">  <input  
+id="search"  
+type="search"  
+placeholder="Ürün adı, kod veya kategori ara..."  
+oninput="filterProducts()">
 
+  <p id="status" style="text-align:center; color:#555; padding: 20px 0;">Ürün kataloğu yükleniyor...</p>    <div class="grid" id="products"></div>    <p id="noResults" style="text-align:center; display:none; padding: 30px 0; color:#666;">  
+    Aradığınız ürün bulunamadı.  
+  </p>  </div>  <footer>  
+  <strong>MedikalPlas Bursa</strong><br>  
+  Sağlıkta Yanınızdayız!<br>  
+  0224 222 32 47  
+</footer>  <script>  
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx-IxhekEbv2f28l7XVe1Ju2RsjTlSWJIYz3mX9WTz7Ca2AtC4NPYWapRtooIfHg/pub?output=csv";  
+const phone = "905559962017";  
+const baseSiteURL = "https://medikalplas16-del.github.io/medikalplas-katalog/";  
+  
+const uniqueRepoImages = [  
+  "golfi-g102-standart-tekerlekli-sandalye-1-94453e2.webp",  
+  "file_00000000c6cc821080772f95d99b6945.png",  
+  "IMG-20261124-WA0016.jpg", "IMG-20261124-WA0017.jpg", "IMG-20261124-WA0018.jpg",  
+  "IMG-20261124-WA0020.jpg", "IMG-20261124-WA0021.jpg", "IMG-20261124-WA0022.jpg",  
+  "IMG-20261124-WA0024.jpg", "IMG-20261124-WA0025.jpg", "IMG-20261124-WA0026.jpg",  
+  "IMG-20261124-WA0027.jpg", "IMG-20261124-WA0028.jpg", "IMG-20261124-WA0029.jpg",  
+  "IMG-20261124-WA0030.jpg", "IMG-20261125-WA0016.jpg", "IMG-20261125-WA0017.jpg",  
+  "IMG-20261125-WA0022.jpg", "IMG-20261125-WA0023.jpg", "IMG-20261125-WA0024.jpg",  
+  "IMG-20261125-WA0025.jpg", "IMG-20261125-WA0026.jpg", "IMG-20261125-WA0027.jpg",  
+  "IMG-20261125-WA0028.jpg", "IMG-20261125-WA0029.jpg", "IMG-20261125-WA0030.jpg",  
+  "IMG-20261125-WA0031.jpg", "IMG-20261125-WA0032.jpg", "IMG-20261125-WA0033.jpg",  
+  "IMG-20261125-WA0034.jpg", "IMG-20261125-WA0035.jpg", "IMG-20261125-WA0036.jpg",  
+  "IMG-20261125-WA0037.jpg", "IMG-20261125-WA0038.jpg", "IMG-20261125-WA0040.jpg",  
+  "IMG-20261125-WA0041.jpg", "IMG-20261125-WA0042.jpg", "IMG-20261125-WA0044.jpg",  
+  "IMG-20261125-WA0045.jpg", "IMG-20261125-WA0046.jpg", "IMG-20261125-WA0047.jpg"  
+];  
+  
+function formatPhotoURL(url) {  
+  if (!url) return "";  
+  if (url.includes("drive.google.com")) {  
+    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);  
+    if (match && match[1]) return `https://lh3.googleusercontent.com/d/${match[1]}`;  
+  }  
+  return url;  
+}  
+  
+function parseCSV(text) {  
+  const rows = [];  
+  let row = [];  
+  let field = "";  
+  let quoted = false;  
+  
+  for (let i = 0; i < text.length; i++) {  
+    const c = text[i];  
+    if (c === '"') {  
+      if (quoted && text[i + 1] === '"') {  
+        field += '"';  
+        i++;  
+      } else {  
+        quoted = !quoted;  
+      }  
+    } else if (c === ',' && !quoted) {  
+      row.push(field);  
+      field = "";  
+    } else if ((c === '\n' || c === '\r') && !quoted) {  
+      if (c === '\r' && text[i + 1] === '\n') i++;  
+      row.push(field);  
+      if (row.some(v => v.trim() !== "")) rows.push(row);  
+      row = [];  
+      field = "";  
+    } else {  
+      field += c;  
+    }  
+  }  
+  row.push(field);  
+  if (row.some(v => v.trim() !== "")) rows.push(row);  
+  return rows;  
+}  
+  
+function createProductCard(name, category, description, photo) {  
+  const card = document.createElement("div");  
+  card.className = "card";  
+  card.dataset.category = category || "";  
+  
+  const topWrapper = document.createElement("div");  
+  
+  if (photo) {  
+    const img = document.createElement("img");  
+    img.src = photo;  
+    img.alt = name;  
+    img.loading = "lazy";  
+    img.onerror = function() {  
+      this.style.display = "none";  
+    };  
+    topWrapper.appendChild(img);  
+  }  
+  
+  if (category) {  
+    const badge = document.createElement("span");  
+    badge.className = "badge";  
+    badge.textContent = category;  
+    topWrapper.appendChild(badge);  
+  }  
+  
+  const title = document.createElement("h3");  
+  title.textContent = name;  
+  topWrapper.appendChild(title);  
+  
+  if (description) {  
+    const p = document.createElement("p");  
+    p.textContent = description;  
+    topWrapper.appendChild(p);  
+  }  
+  
+  card.appendChild(topWrapper);  
+  
+  const btn = document.createElement("a");  
+  btn.className = "btn";  
+  const fullImgLink = photo.startsWith("http") ? photo : (baseSiteURL + photo);  
+  const waText = `Merhaba, şu ürün için fiyat bilgisi alabilir miyim?\n\nÜrün: ${name}\nGörsel: ${fullImgLink}`;  
+  btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(waText)}`;  
+  btn.target = "_blank";  
+  btn.rel = "noopener";  
+  btn.textContent = "WhatsApp'tan Fiyat Sor";  
+  
+  card.appendChild(btn);  
+  return card;  
+}  
+  
+async function initCatalog() {  
+  const statusEl = document.getElementById("status");  
+  const container = document.getElementById("products");  
+  const usedPhotos = new Set();  
+  
+  try {  
+    const response = await fetch(sheetURL + "&t=" + new Date().getTime());  
+    if (response.ok) {  
+      const csv = await response.text();  
+      const rows = parseCSV(csv);  
+  
+      for (let i = 1; i < rows.length; i++) {  
+        const cols = rows[i];  
+        const name = (cols[0] || "").trim();  
+        const category = (cols[1] || "").trim();  
+        const description = (cols[2] || "").trim();  
+        const rawPhoto = (cols[3] || "").trim();  
+        const photo = formatPhotoURL(rawPhoto);  
+  
+        if (!name) continue;  
+        if (rawPhoto) usedPhotos.add(rawPhoto);  
+  
+        container.appendChild(createProductCard(name, category, description, photo));  
+      }  
+    }  
+  } catch (e) {  
+    console.warn("E-Tablo bağlantısı atlandı, depo görselleri yükleniyor.");  
+  }  
+  
+  let autoIndex = 1;  
+  uniqueRepoImages.forEach(imgFile => {  
+    if (!usedPhotos.has(imgFile)) {  
+      let autoName = `Medikal Ürün #${autoIndex}`;  
+      let autoCat = "Medikal Ürünler";  
+  
+      if (imgFile.includes("golfi-g102")) {  
+        autoName = "Golfi G102 Standart Tekerlekli Sandalye";  
+        autoCat = "Tekerlekli Sandalye";  
+      }  
+  
+      container.appendChild(  
+        createProductCard(autoName, autoCat, `Ürün Kodu: ${imgFile.replace(/\.[^/.]+$/, "")}`, imgFile)  
+      );  
+      autoIndex++;  
+    }  
+  });  
+  
+  statusEl.style.display = "none";  
+  filterProducts();  
+}  
+  
+function filterProducts() {  
+  const q = document.getElementById("search").value.toLocaleLowerCase("tr-TR").trim();  
+  const cards = document.querySelectorAll("#products .card");  
+  let visible = 0;  
+  
+  cards.forEach(card => {  
+    const categoryText = (card.dataset.category || "").toLocaleLowerCase("tr-TR");  
+    const cardText = card.innerText.toLocaleLowerCase("tr-TR");  
+  
+    if (cardText.includes(q) || categoryText.includes(q)) {  
+      card.style.display = "flex";  
+      visible++;  
+    } else {  
+      card.style.display = "none";  
+    }  
+  });  
+  
+  document.getElementById("noResults").style.display = visible === 0 ? "block" : "none";  
+}  
+  
+initCatalog();  
+</script>  </body>  
+</html>  
