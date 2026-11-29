@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedikalPlas Bursa Katalog</title>
+<title>MedikalPlas Bursa - Ürün Kataloğu</title>
 
 <style>
 body {
@@ -15,11 +15,11 @@ body {
 header {
   background: #123c72;
   color: white;
-  padding: 22px;
+  padding: 20px 15px;
   text-align: center;
 }
-header h1 { margin: 0; }
-header p { margin: 8px 0 0; }
+header h1 { margin: 0; font-size: 24px; }
+header p { margin: 6px 0 0; font-size: 14px; opacity: 0.9; }
 .container {
   padding: 15px;
   max-width: 1100px;
@@ -32,11 +32,12 @@ header p { margin: 8px 0 0; }
   border: 1px solid #ccc;
   border-radius: 10px;
   font-size: 16px;
-  margin: 15px 0;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 15px;
 }
 .card {
@@ -50,7 +51,7 @@ header p { margin: 8px 0 0; }
 }
 .card img {
   width: 100%;
-  height: 210px;
+  height: 220px;
   object-fit: contain;
   background: white;
   margin-bottom: 10px;
@@ -66,12 +67,13 @@ header p { margin: 8px 0 0; }
   margin-bottom: 8px;
 }
 .card h3 {
-  font-size: 17px;
-  margin: 0 0 8px 0;
+  font-size: 16px;
+  margin: 0 0 6px 0;
+  line-height: 1.4;
 }
 .card p {
-  color: #555;
-  font-size: 14px;
+  color: #666;
+  font-size: 13px;
   margin: 0 0 12px 0;
 }
 .btn {
@@ -83,14 +85,16 @@ header p { margin: 8px 0 0; }
   padding: 12px;
   border-radius: 9px;
   font-weight: bold;
+  font-size: 15px;
 }
 .btn:hover {
   background: #0e6f3f;
 }
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 25px 15px;
   color: #555;
+  font-size: 14px;
 }
 </style>
 </head>
@@ -99,8 +103,7 @@ footer {
 
 <header>
   <h1>MedikalPlas Bursa</h1>
-  <p>Sağlıkta Yanınızdayız!</p>
-  <p>Medikal Ürünler Kataloğu</p>
+  <p>Sağlıkta Yanınızdayız! • Ürün Kataloğu</p>
 </header>
 
 <div class="container">
@@ -108,46 +111,14 @@ footer {
   <input
     id="search"
     type="search"
-    placeholder="Ürün adı, açıklama veya kategori ara..."
+    placeholder="Ürün adı veya kategori ara..."
     oninput="filterProducts()">
 
-  <p id="status" style="text-align:center; color:#555;">Ürünler yükleniyor...</p>
+  <p id="status" style="text-align:center; color:#555; padding: 30px 0;">Ürünler yükleniyor, lütfen bekleyin...</p>
 
-  <div class="grid" id="products">
+  <div class="grid" id="products"></div>
 
-    <div class="card" data-category="Hasta bakım ürünü">
-      <div>
-        <img src="IMG-20261125-WA0041.jpg" alt="Freshlife Hasta Bezi" onerror="this.style.display='none'">
-        <span class="badge">Hasta bakım ürünü</span>
-        <h3>Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet</h3>
-        <p>Hasta bakım ürünü</p>
-      </div>
-      <a class="btn" href="https://wa.me/905559962017?text=Merhaba%2C%20Freshlife%20Yeti%C5%9Fkin%20Hasta%20Bezi%20%E2%80%93%20L%20B%C3%BCy%C3%BCk%20Boy%2C%2030%20adet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan bilgi al</a>
-    </div>
-
-    <div class="card" data-category="Emici külot">
-      <div>
-        <img src="IMG-20261125-WA0016.jpg" alt="Freshlife Emici Külot" onerror="this.style.display='none'">
-        <span class="badge">Emici külot</span>
-        <h3>Freshlife Emici Külot – L Büyük Boy, 30 adet</h3>
-        <p>Emici külot</p>
-      </div>
-      <a class="btn" href="https://wa.me/905559962017?text=Merhaba%2C%20Freshlife%20Emici%20K%C3%BClot%20%E2%80%93%20L%20B%C3%BCy%C3%BCk%20Boy%2C%2030%20adet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan bilgi al</a>
-    </div>
-
-    <div class="card" data-category="Hasta bakım ürünü">
-      <div>
-        <img src="IMG-20261125-WA0017.jpg" alt="Sleepy Medical Super 3" onerror="this.style.display='none'">
-        <span class="badge">Hasta bakım ürünü</span>
-        <h3>Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet</h3>
-        <p>Hasta bakım ürünü</p>
-      </div>
-      <a class="btn" href="https://wa.me/905559962017?text=Merhaba%2C%20Sleepy%20Medical%20Super%203%20Hasta%20Bezi%20%E2%80%93%20XL%2C%2030%20adet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan bilgi al</a>
-    </div>
-
-  </div>
-
-  <p id="noResults" style="text-align:center; display:none; margin-top:20px;">
+  <p id="noResults" style="text-align:center; display:none; padding: 30px 0; color:#666;">
     Aradığınız ürün bulunamadı.
   </p>
 
@@ -162,6 +133,17 @@ footer {
 <script>
 const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx-IxhekEbv2f28l7XVe1Ju2RsjTlSWJIYz3mX9WTz7Ca2AtC4NPYWapRtooIfHg/pub?output=csv";
 const phone = "905559962017";
+
+function formatPhotoURL(url) {
+  if (!url) return "";
+  if (url.includes("drive.google.com")) {
+    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      return `https://lh3.googleusercontent.com/d/${match[1]}`;
+    }
+  }
+  return url;
+}
 
 function parseCSV(text) {
   const rows = [];
@@ -185,9 +167,7 @@ function parseCSV(text) {
     } else if ((c === '\n' || c === '\r') && !quoted) {
       if (c === '\r' && text[i + 1] === '\n') i++;
       row.push(field);
-      if (row.some(v => v.trim() !== "")) {
-        rows.push(row);
-      }
+      if (row.some(v => v.trim() !== "")) rows.push(row);
       row = [];
       field = "";
     } else {
@@ -196,10 +176,7 @@ function parseCSV(text) {
   }
 
   row.push(field);
-  if (row.some(v => v.trim() !== "")) {
-    rows.push(row);
-  }
-
+  if (row.some(v => v.trim() !== "")) rows.push(row);
   return rows;
 }
 
@@ -208,9 +185,7 @@ async function loadSheet() {
 
   try {
     const response = await fetch(sheetURL);
-    if (!response.ok) {
-      throw new Error("Bağlantı hatası");
-    }
+    if (!response.ok) throw new Error("Bağlantı hatası");
 
     const csv = await response.text();
     const rows = parseCSV(csv);
@@ -222,7 +197,8 @@ async function loadSheet() {
       const name = (cols[0] || "").trim();
       const category = (cols[1] || "").trim();
       const description = (cols[2] || "").trim();
-      const photo = (cols[3] || "").trim();
+      const rawPhoto = (cols[3] || "").trim();
+      const photo = formatPhotoURL(rawPhoto);
 
       if (!name) continue;
 
@@ -264,21 +240,21 @@ async function loadSheet() {
 
       const btn = document.createElement("a");
       btn.className = "btn";
-      const message = encodeURIComponent(`Merhaba, ${name} hakkında bilgi almak istiyorum.`);
+      const message = encodeURIComponent(`Merhaba, ${name} için fiyat bilgisi alabilir miyim?`);
       btn.href = `https://wa.me/${phone}?text=${message}`;
       btn.target = "_blank";
       btn.rel = "noopener";
-      btn.textContent = "WhatsApp'tan bilgi al";
+      btn.textContent = "WhatsApp'tan Fiyat Sor";
 
       card.appendChild(btn);
       container.appendChild(card);
     }
 
-    filterProducts();
     statusEl.style.display = "none";
+    filterProducts();
 
   } catch (e) {
-    statusEl.innerText = "Ek ürün listesi şu anda yüklenemedi.";
+    statusEl.innerText = "Ürün listesi yüklenirken bir sorun oluştu. Lütfen sayfayı yenileyin.";
   }
 }
 
