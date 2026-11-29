@@ -3,158 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedikalPlas Bursa Ürün Kataloğu</title>
-
+<title>MedikalPlas Bursa Katalog</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#18304a}
-header{background:#07345c;color:white;padding:25px 15px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:10px 0 0}
-.container{max-width:1100px;margin:auto;padding:18px}
-.search{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
-.card img{width:100%;height:250px;object-fit:contain;background:white;padding:10px}
-.info{padding:16px}
-.info h3{margin:0 0 10px;font-size:19px}
-.info p{line-height:1.5;color:#555}
-.btn{display:block;text-align:center;background:#159447;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
-footer{background:#07345c;color:white;text-align:center;padding:25px;margin-top:30px}
-footer a{color:white}
-#durum{text-align:center;padding:20px;color:#555}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#222}
+header{background:#123c72;color:white;padding:22px;text-align:center}
+header h1{margin:0}
+header p{margin:8px 0 0}
+.container{padding:15px;max-width:1100px;margin:auto}
+input{width:100%;padding:14px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 8px #ddd}
+.card img{width:100%;height:220px;object-fit:contain;background:white}
+.card h3{font-size:18px}
+.card p{color:#555}
+.btn{display:block;background:#128c50;color:white;text-decoration:none;text-align:center;padding:12px;border-radius:9px;margin-top:12px}
+footer{text-align:center;padding:25px;color:#555}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>MEDİKALPLAS BURSA</h1>
-<p>Tıbbi Ürünler • Sağlıkta Yanınızdayız!</p>
+<h1>MedikalPlas Bursa</h1>
+<p>Sağlıkta Yanınızdayız!</p>
+<p>Medikal Ürünler Kataloğu</p>
 </header>
 
-<main class="container">
+<div class="container">
+<input id="search" placeholder="Ürün ara..." oninput="filterProducts()">
+<div class="grid" id="products">
 
-<input id="arama" class="search" placeholder="Ürün ara..." oninput="filtrele()">
+<div class="card">
+<img src="IMG-20261125-WA0041.jpg" alt="Freshlife Hasta Bezi">
+<h3>Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet</h3>
+<p>Hasta bakım ürünü</p>
+<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
+</div>
 
-<div id="durum">Ürünler yükleniyor...</div>
-<div id="urunler" class="grid"></div>
+<div class="card">
+<img src="IMG-20261125-WA0016.jpg" alt="Freshlife Emici Külot">
+<h3>Freshlife Emici Külot – L Büyük Boy, 30 adet</h3>
+<p>Emici külot</p>
+<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
+</div>
 
-</main>
+<div class="card">
+<img src="IMG-20261125-WA0017.jpg" alt="Sleepy Medical Super 3">
+<h3>Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet</h3>
+<p>Hasta bakım ürünü</p>
+<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
+</div>
+
+</div>
+<p id="status" style="text-align:center"></p>
+</div>
 
 <footer>
-<strong>MedikalPlas Bursa</strong>
-<p>Telefon: 0224 222 32 47</p>
-<p>WhatsApp: 0555 996 20 17</p>
-<p>SGK Anlaşmalı</p>
+<strong>MedikalPlas Bursa</strong><br>
+Sağlıkta Yanınızdayız!<br>
+0224 222 32 47
 </footer>
 
 <script>
-const SHEET_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vTqPFQomJ4pM3LDhNgzNw5nyNUamZDvSiDJlSp2cIkJht295dksAVUOhEZ4a4Y6JKiys3tw_PVYLX7Gi/pub?output=csv";
+const sheetURL="https://docs.google.com/spreadsheets/d/e/2PACX-1vTqPFQomJ4pM3LDhNgzNw5nyNUamZDvSiDJlSp2cIkJht295dksAVUOhEZ4a6YJKiys3tw_PVYLX7Gi/pub?output=csv";
 
-let liste=[];
+function parseCSV(text){
+ const rows=[];
+ let row=[];
+ let field="";
+ let quoted=false;
 
-function csvOku(text){
-  const rows=[];
-  let row=[],field="",quote=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
 
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(c==='"'){
-      if(quote && text[i+1]==='"'){field+='"';i++;}
-      else quote=!quote;
-    }else if(c===','&&!quote){
-      row.push(field);field="";
-    }else if((c==='\n'||c==='\r')&&!quote){
-      if(c==='\r'&&text[i+1]==='\n')i++;
-      row.push(field);
-      if(row.some(x=>x.trim()!==""))rows.push(row);
-      row=[];field="";
-    }else field+=c;
+  if(c==='"'){
+   if(quoted && text[i+1]==='"'){
+    field+='"';
+    i++;
+   }else{
+    quoted=!quoted;
+   }
   }
-  row.push(field);
-  if(row.some(x=>x.trim()!==""))rows.push(row);
-  return rows;
+  else if(c===',' && !quoted){
+   row.push(field);
+   field="";
+  }
+  else if((c==='\n'||c==='\r')&&!quoted){
+   if(c==='\r'&&text[i+1]==='\n')i++;
+   row.push(field);
+   if(row.some(v=>v.trim()!==""))rows.push(row);
+   row=[];
+   field="";
+  }
+  else{
+   field+=c;
+  }
+ }
+
+ row.push(field);
+ if(row.some(v=>v.trim()!==""))rows.push(row);
+ return rows;
 }
 
-function yukle(){
-  fetch(SHEET_URL)
-  .then(r=>r.text())
-  .then(text=>{
-    const rows=csvOku(text);
-    liste=rows.slice(1).map(r=>({
-      ad:r[0]||"",
-      kategori:r[1]||"",
-      aciklama:r[2]||"",
-      resim:r[3]||"",
-      whatsapp:r[4]||"https://wa.me/905559962017"
-    })).filter(x=>x.ad.trim()!=="");
+async function loadSheet(){
+ try{
+  const response=await fetch(sheetURL);
 
-    goster(liste);
-    document.getElementById("durum").style.display="none";
-  })
-  .catch(()=>{
-    document.getElementById("durum").innerText=
-    "Ürünler yüklenemedi. Lütfen daha sonra tekrar deneyin.";
-  });
-}
+  if(!response.ok)throw new Error("Bağlantı hatası");
 
-function goster(data){
-  const alan=document.getElementById("urunler");
-  alan.innerHTML="";
+  const csv=await response.text();
+  const rows=parseCSV(csv);
+  const container=document.getElementById("products");
 
-  if(data.length===0){
-    alan.innerHTML="<p>Ürün bulunamadı.</p>";
-    return;
-  }
+  for(let i=1;i<rows.length;i++){
+   const cols=rows[i];
 
-  data.forEach(u=>{
-    const kart=document.createElement("article");
-    kart.className="card";
+   const name=(cols[0]||"").trim();
+   const category=(cols[1]||"").trim();
+   const description=(cols[2]||"").trim();
+   const photo=(cols[3]||"").trim();
 
+   if(!name)continue;
+
+   const card=document.createElement("div");
+   card.className="card";
+
+   if(photo){
     const img=document.createElement("img");
-    img.alt=u.ad;
-    img.loading="lazy";
-    img.src=u.resim;
-    img.onerror=()=>{img.style.display="none";};
+    img.src=photo;
+    img.alt=name;
+    img.onerror=function(){
+     this.style.display="none";
+    };
+    card.appendChild(img);
+   }
 
-    const info=document.createElement("div");
-    info.className="info";
+   const title=document.createElement("h3");
+   title.textContent=name;
+   card.appendChild(title);
 
-    const h=document.createElement("h3");
-    h.textContent=u.ad;
+   const p=document.createElement("p");
+   p.textContent=description||category;
+   card.appendChild(p);
 
-    const cat=document.createElement("p");
-    cat.textContent=u.kategori;
+   const btn=document.createElement("a");
+   btn.className="btn";
+   btn.href="https://wa.me/905559962017";
+   btn.target="_blank";
+   btn.rel="noopener";
+   btn.textContent="WhatsApp'tan bilgi al";
+   card.appendChild(btn);
 
-    const desc=document.createElement("p");
-    desc.textContent=u.aciklama;
+   container.appendChild(card);
+  }
 
-    const btn=document.createElement("a");
-    btn.className="btn";
-    btn.href=u.whatsapp;
-    btn.target="_blank";
-    btn.rel="noopener";
-    btn.textContent="WhatsApp'tan Bilgi Al";
+  document.getElementById("status").innerText="";
 
-    info.append(h,cat,desc,btn);
-    kart.append(img,info);
-    alan.append(kart);
-  });
+ }catch(e){
+  document.getElementById("status").innerText=
+  "Ürün listesi şu anda yüklenemedi.";
+ }
 }
 
-function filtrele(){
-  const q=document.getElementById("arama").value.toLocaleLowerCase("tr");
-  goster(liste.filter(u=>
-    u.ad.toLocaleLowerCase("tr").includes(q)||
-    u.kategori.toLocaleLowerCase("tr").includes(q)||
-    u.aciklama.toLocaleLowerCase("tr").includes(q)
-  ));
+function filterProducts(){
+ const q=document.getElementById("search").value.toLocaleLowerCase("tr");
+
+ document.querySelectorAll(".card").forEach(card=>{
+  card.style.display=
+  card.innerText.toLocaleLowerCase("tr").includes(q)?"":"none";
+ });
 }
 
-yukle();
+loadSheet();
 </script>
-
 </body>
 </html>
