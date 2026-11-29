@@ -1,25 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MedikalPlas Bursa Katalog</title>
+
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#222}
-header{background:#123c72;color:white;padding:22px;text-align:center}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fa;
+ color:#222
+}
+header{
+ background:#123c72;
+ color:white;
+ padding:22px;
+ text-align:center
+}
 header h1{margin:0}
 header p{margin:8px 0 0}
-.container{padding:15px;max-width:1100px;margin:auto}
-input{width:100%;padding:14px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 8px #ddd}
-.card img{width:100%;height:220px;object-fit:contain;background:white}
+.container{
+ padding:15px;
+ max-width:1100px;
+ margin:auto
+}
+#search{
+ width:100%;
+ padding:14px;
+ box-sizing:border-box;
+ border:1px solid #ccc;
+ border-radius:10px;
+ font-size:16px;
+ margin:15px 0
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:12px;
+ box-shadow:0 2px 8px #ddd
+}
+.card img{
+ width:100%;
+ height:220px;
+ object-fit:contain;
+ background:white
+}
 .card h3{font-size:18px}
 .card p{color:#555}
-.btn{display:block;background:#128c50;color:white;text-decoration:none;text-align:center;padding:12px;border-radius:9px;margin-top:12px}
-footer{text-align:center;padding:25px;color:#555}
+.btn{
+ display:block;
+ background:#128c50;
+ color:white;
+ text-decoration:none;
+ text-align:center;
+ padding:12px;
+ border-radius:9px;
+ margin-top:12px
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#555
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -29,8 +81,13 @@ footer{text-align:center;padding:25px;color:#555}
 </header>
 
 <div class="container">
- 
- <input id="search" placeholder="Ürün ara..." oninput="filterProducts()">
+
+<input
+ id="search"
+ type="search"
+ placeholder="Ürün adı veya kategori ara..."
+ oninput="filterProducts()">
+
 <div class="grid" id="products">
 
 <div class="card">
@@ -55,7 +112,12 @@ footer{text-align:center;padding:25px;color:#555}
 </div>
 
 </div>
+
 <p id="status" style="text-align:center"></p>
+<p id="noResults" style="text-align:center;display:none">
+Aradığınız ürün bulunamadı.
+</p>
+
 </div>
 
 <footer>
@@ -65,57 +127,80 @@ Sağlıkta Yanınızdayız!<br>
 </footer>
 
 <script>
-const const https://docs.google.com/spreadsheets/d/e/2PACX-1vRx-IxhekEbv2f28l7XVe1Ju2RsjTlSWJIYz3mX9WTz7Ca2AtC4NPYWapRtooIfHg/pub?output=csv
+
+const sheetURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vRx-IxhekEbv2f28l7XVe1Ju2RsjTlSWJIYz3mX9WTz7Ca2AtC4NPYWapRtooIfHg/pub?output=csv";
 
 function parseCSV(text){
+
  const rows=[];
  let row=[];
  let field="";
  let quoted=false;
 
  for(let i=0;i<text.length;i++){
+
   const c=text[i];
 
   if(c==='"'){
+
    if(quoted && text[i+1]==='"'){
     field+='"';
     i++;
    }else{
     quoted=!quoted;
    }
-  }
-  else if(c===',' && !quoted){
+
+  }else if(c===',' && !quoted){
+
    row.push(field);
    field="";
-  }
-  else if((c==='\n'||c==='\r')&&!quoted){
+
+  }else if((c==='\n'||c==='\r')&&!quoted){
+
    if(c==='\r'&&text[i+1]==='\n')i++;
+
    row.push(field);
-   if(row.some(v=>v.trim()!==""))rows.push(row);
+
+   if(row.some(v=>v.trim()!=="")){
+    rows.push(row);
+   }
+
    row=[];
    field="";
-  }
-  else{
+
+  }else{
+
    field+=c;
+
   }
  }
 
  row.push(field);
- if(row.some(v=>v.trim()!==""))rows.push(row);
+
+ if(row.some(v=>v.trim()!=="")){
+  rows.push(row);
+ }
+
  return rows;
 }
 
 async function loadSheet(){
+
  try{
+
   const response=await fetch(sheetURL);
 
-  if(!response.ok)throw new Error("Bağlantı hatası");
+  if(!response.ok){
+   throw new Error("Bağlantı hatası");
+  }
 
   const csv=await response.text();
   const rows=parseCSV(csv);
   const container=document.getElementById("products");
 
   for(let i=1;i<rows.length;i++){
+
    const cols=rows[i];
 
    const name=(cols[0]||"").trim();
@@ -129,12 +214,15 @@ async function loadSheet(){
    card.className="card";
 
    if(photo){
+
     const img=document.createElement("img");
     img.src=photo;
     img.alt=name;
+
     img.onerror=function(){
      this.style.display="none";
     };
+
     card.appendChild(img);
    }
 
@@ -152,29 +240,57 @@ async function loadSheet(){
    btn.target="_blank";
    btn.rel="noopener";
    btn.textContent="WhatsApp'tan bilgi al";
+
    card.appendChild(btn);
 
    container.appendChild(card);
   }
 
+  filterProducts();
+
   document.getElementById("status").innerText="";
 
  }catch(e){
+
   document.getElementById("status").innerText=
   "Ürün listesi şu anda yüklenemedi.";
+
  }
 }
 
 function filterProducts(){
- const q=document.getElementById("search").value.toLocaleLowerCase("tr");
 
- document.querySelectorAll(".card").forEach(card=>{
-  card.style.display=
-  card.innerText.toLocaleLowerCase("tr").includes(q)?"":"none";
+ const q=document.getElementById("search")
+ .value.toLocaleLowerCase("tr-TR").trim();
+
+ const cards=document.querySelectorAll("#products .card");
+
+ let visible=0;
+
+ cards.forEach(card=>{
+
+  const text=card.innerText
+  .toLocaleLowerCase("tr-TR");
+
+  if(text.includes(q)){
+
+   card.style.display="";
+   visible++;
+
+  }else{
+
+   card.style.display="none";
+
+  }
+
  });
+
+ document.getElementById("noResults").style.display=
+ visible===0?"block":"none";
 }
 
 loadSheet();
+
 </script>
 
 </body>
