@@ -45,10 +45,10 @@ footer { text-align: center; padding: 25px 15px; color: #555; font-size: 14px; }
 </footer>
 
 <script>
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx-IxhekEbv2f28l7XVe1Ju2RsjTlSWJIYz3mX9WTz7Ca2AtC4NPYWapRtooIfHg/pub?output=csv";
 const phone = "905559962017";
 const baseSiteURL = "https://medikalplas16-del.github.io/medikalplas-katalog/";
 
-// Senin GitHub depondaki mevcut orijinal dosya isimleriyle birebir eşleşen liste
 const catalogProducts = [
   { name: "Golfi G102 Standart Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Refakatçi Frenli • Katlanabilir Çelik Gövde", photo: "golfi-g102-standart-tekerlekli-sandalye-1-94453e2.webp" },
   { name: "Tiboo-Cath Hidrofilik Üriner Kateter (Su Sondası)", category: "Üroloji & Sonda", description: "Suyla Aktifleşen Kaygan Yüzey • Steril Tek Kullanımlık", photo: "file_00000000c6cc821080772f95d99b6945.png" },
@@ -63,42 +63,74 @@ const catalogProducts = [
   { name: "Comfort Plus Çocuk Tekerlekli Sandalyesi", category: "Tekerlekli Sandalye", description: "Çocuklara Özel Tasarım • Emniyet Kemerli", photo: "IMG-20261125-WA0033.jpg" },
   { name: "Metal Şase Katlanabilir Manuel Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Çıkarılabilir Ayaklıklı • Katlanabilir Tasarım", photo: "IMG-20261125-WA0034.jpg" },
   { name: "Yeşil-Siyah Çelik Kasa Manuel Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Nefes Alan Kumaş • Katlanabilir Çelik Kasa", photo: "IMG-20261125-WA0035.jpg" },
-  { name: "Medikal Ürün (Kod: WA0016)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0016", photo: "IMG-20261124-WA0016.jpg" },
-  { name: "Medikal Ürün (Kod: WA0017)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0017", photo: "IMG-20261124-WA0017.jpg" },
-  { name: "Medikal Ürün (Kod: WA0018)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0018", photo: "IMG-20261124-WA0018.jpg" },
-  { name: "Medikal Ürün (Kod: WA0020)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0020", photo: "IMG-20261124-WA0020.jpg" },
-  { name: "Medikal Ürün (Kod: WA0021)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0021", photo: "IMG-20261124-WA0021.jpg" },
-  { name: "Medikal Ürün (Kod: WA0022)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0022", photo: "IMG-20261124-WA0022.jpg" },
-  { name: "Medikal Ürün (Kod: WA0024)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0024", photo: "IMG-20261124-WA0024.jpg" },
-  { name: "Medikal Ürün (Kod: WA0025)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0025", photo: "IMG-20261124-WA0025.jpg" },
-  { name: "Medikal Ürün (Kod: WA0026)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261124-WA0026", photo: "IMG-20261124-WA0026.jpg" },
-  { name: "Medikal Ürün (Kod: WA0022-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0022", photo: "IMG-20261125-WA0022.jpg" },
-  { name: "Medikal Ürün (Kod: WA0023-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0023", photo: "IMG-20261125-WA0023.jpg" },
-  { name: "Medikal Ürün (Kod: WA0024-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0024", photo: "IMG-20261125-WA0024.jpg" },
-  { name: "Medikal Ürün (Kod: WA0025-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0025", photo: "IMG-20261125-WA0025.jpg" },
-  { name: "Medikal Ürün (Kod: WA0026-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0026", photo: "IMG-20261125-WA0026.jpg" },
-  { name: "Medikal Ürün (Kod: WA0028-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0028", photo: "IMG-20261125-WA0028.jpg" },
-  { name: "Medikal Ürün (Kod: WA0029-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0029", photo: "IMG-20261125-WA0029.jpg" },
-  { name: "Medikal Ürün (Kod: WA0030-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0030", photo: "IMG-20261125-WA0030.jpg" },
-  { name: "Medikal Ürün (Kod: WA0031-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0031", photo: "IMG-20261125-WA0031.jpg" },
-  { name: "Medikal Ürün (Kod: WA0036-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0036", photo: "IMG-20261125-WA0036.jpg" },
-  { name: "Medikal Ürün (Kod: WA0037-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0037", photo: "IMG-20261125-WA0037.jpg" },
-  { name: "Medikal Ürün (Kod: WA0038-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0038", photo: "IMG-20261125-WA0038.jpg" },
-  { name: "Medikal Ürün (Kod: WA0040-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0040", photo: "IMG-20261125-WA0040.jpg" },
-  { name: "Medikal Ürün (Kod: WA0041-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0041", photo: "IMG-20261125-WA0041.jpg" },
-  { name: "Medikal Ürün (Kod: WA0042-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0042", photo: "IMG-20261125-WA0042.jpg" },
-  { name: "Medikal Ürün (Kod: WA0044-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0044", photo: "IMG-20261125-WA0044.jpg" },
-  { name: "Medikal Ürün (Kod: WA0045-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0045", photo: "IMG-20261125-WA0045.jpg" },
-  { name: "Medikal Ürün (Kod: WA0046-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0046", photo: "IMG-20261125-WA0046.jpg" },
-  { name: "Medikal Ürün (Kod: WA0047-25)", category: "Medikal Ürünler", description: "Ürün Kodu: IMG-20261125-WA0047", photo: "IMG-20261125-WA0047.jpg" }
+  { name: "Freshlife Yetişkin Hasta Bezi (L Büyük Boy • 30 Adet)", category: "Hasta Bezi & Emici Külot", description: "Bel Ölçüsü: 100-150 cm • 5 Katmanlı Teknoloji • Islaklık Göstergeli", photo: "IMG-20261124-WA0016.jpg" },
+  { name: "Siyah Katlanabilir Akülü Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Joystick Kontrollü • Katlanabilir Güçlü Şase", photo: "IMG-20261124-WA0017.jpg" },
+  { name: "Golfi Ekose Desenli Manuel Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Refakatçi Frenli • Katlanabilir Çelik Gövde", photo: "IMG-20261124-WA0018.jpg" },
+  { name: "Robooter Hafif Katlanabilir Akülü Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Ergonomik Tasarım • Alt Eşya Sepetli • Hafif Gövde", photo: "IMG-20261124-WA0020.jpg" },
+  { name: "Uzaktan Kumandalı Katlanabilir Akülü Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Uzaktan Kumanda Kontrollü • Hafif Alüminyum Gövde", photo: "IMG-20261124-WA0021.jpg" },
+  { name: "Tuvaletli Banyo Sandalyesi", category: "Banyo & Tuvalet Yardımcıları", description: "Yüksekliği Ayarlanabilir • Çıkarılabilir Kovalı • Frenli", photo: "IMG-20261124-WA0022.jpg" },
+  { name: "Tekerlekli Tuvalet Sandalyesi (Krom Gövde)", category: "Banyo & Tuvalet Yardımcıları", description: "Yüksekliği Ayarlanabilir • Çıkarılabilir Kovalı", photo: "IMG-20261124-WA0024.jpg" },
+  { name: "Hidrolik Hasta Transfer ve Yürüme Destek Cihazı", category: "Hasta Bakım & Transfer", description: "Hidrolik Yükseklik Ayarlı • Frenli Tekerlek Sistemi", photo: "IMG-20261124-WA0025.jpg" },
+  { name: "Rabir Külotlu İdrar Toplayıcı (Kadın / Erkek Unisex)", category: "Üroloji & Sonda", description: "2000 ml Torba Hediyeli • %0 BPA • Yıkanabilir", photo: "IMG-20261124-WA0026.jpg" },
+  { name: "Koltuklu Yürüme Arabası (Rollatör) - Kırmızı/Siyah", category: "Yürüme Destek Ürünleri", description: "Oturma Koltuklu • Eşya Sepetli • 120 kg Kapasiteli", photo: "IMG-20261125-WA0022.jpg" },
+  { name: "Koltuk Değnekleri (Kanedyen / Kruk)", category: "Yürüme Destek Ürünleri", description: "Yükseklik Ayarlı • Alüminyum Gövde • Kaymaz Taban", photo: "IMG-20261125-WA0023.jpg" },
+  { name: "Sabit Yürüteç (Walker)", category: "Yürüme Destek Ürünleri", description: "Yükseklik Ayarlı • Hafif Alüminyum Gövde • 120 kg", photo: "IMG-20261125-WA0024.jpg" },
+  { name: "Comfort Plus Tekerlekli ve Frenli Yürüteç (Walker)", category: "Yürüme Destek Ürünleri", description: "Frenli Güvenli Kullanım • Yükseklik Ayarlı • 120 kg", photo: "IMG-20261125-WA0025.jpg" },
+  { name: "Varimed Açı Ayarlı Dizlik", category: "Ortopedi & Korse", description: "Açı Ayarlı Hareket Kontrolü • Standart Beden", photo: "IMG-20261125-WA0026.jpg" },
+  { name: "Alüminyum Koltuk Altı Değneği (Axillary)", category: "Yürüme Destek Ürünleri", description: "Yükseklik Ayarlı • Yumuşak Koltuk Altı Pedli • 120 kg", photo: "IMG-20261125-WA0028.jpg" },
+  { name: "Rüsch Silikon Sonda (Kateter)", category: "Üroloji & Sonda", description: "1 Aya (30 Gün) Kadar Kullanılabilir • Doku Dostu Steril Silikon", photo: "IMG-20261125-WA0029.jpg" },
+  { name: "Case Boksör Kırığı Ateli (KB 434)", category: "Ortopedi & Korse", description: "El ve Bilek Desteği • Ayarlanabilir Cırt Bant • Tek Beden", photo: "IMG-20261125-WA0030.jpg" },
+  { name: "Wicromed Dik Duruş (Posture Steep) Korsesi", category: "Ortopedi & Korse", description: "Omuz ve Sırt Desteği • Postür Düzeltici • Siyah", photo: "IMG-20261125-WA0031.jpg" },
+  { name: "Case Patella Destekli Dizlik (HB 5104)", category: "Ortopedi & Korse", description: "Diz Kapağı (Patella) Desteği • Esnek Kumaş • Tek Beden", photo: "IMG-20261125-WA0036.jpg" },
+  { name: "Hi-Slip Plus Üriner Kateter Seti (Su Keseli)", category: "Üroloji & Sonda", description: "Tek Kullanımlık Hidrofilik Kateter • Su Keseli Steril Set", photo: "IMG-20261125-WA0037.jpg" },
+  { name: "Sleepy Vücut Temizleme Mendili (XL • 50 Adet)", category: "Hasta Bakım & Hijyen", description: "50 Adet • Alkol İçermez • Ultra Hassas Temizlik", photo: "IMG-20261125-WA0038.jpg" },
+  { name: "Varimed El Bilek Ateli", category: "Ortopedi & Korse", description: "Sağ-Sol Her İki Ele Uyumlu • Standart Beden", photo: "IMG-20261125-WA0040.jpg" },
+  { name: "Tiboocath Tek Kullanımlık Steril Üriner Kateter", category: "Üroloji & Sonda", description: "Gelişim Medikal • Steril Tek Kullanımlık • Esnek Yapı", photo: "IMG-20261125-WA0041.jpg" },
+  { name: "Havalı Yatak Sistemi (Boru Tipi / Ventilasyonlu)", category: "Hasta Bakım & Transfer", description: "Bası Yarası Önleyici • Sessiz Motorlu Pompa Sistemi", photo: "IMG-20261125-WA0042.jpg" },
+  { name: "Ortopedik Boyunluk (Servikal Kollar)", category: "Ortopedi & Korse", description: "Destekli Sünger Yapı • Ayarlanabilir Cırt Bant", photo: "IMG-20261125-WA0044.jpg" },
+  { name: "Bel Korsesi (Çelik Balenli Lumbosakral)", category: "Ortopedi & Korse", description: "Omurga Desteği • Nefes Alan Esnek Kumaş", photo: "IMG-20261125-WA0045.jpg" },
+  { name: "Omuz ve Kol Askısı (Velpeau Bandajı)", category: "Ortopedi & Korse", description: "Sabitleyici Gövde Bantlı • Sağ ve Sol Kola Uyumlu", photo: "IMG-20261125-WA0046.jpg" },
+  { name: "Ayak Bilek Ateli (Malleol Destekli)", category: "Ortopedi & Korse", description: "Burkulma ve Bağ Yaralanmaları İçin • Ayarlanabilir", photo: "IMG-20261125-WA0047.jpg" }
 ];
 
 let activeCategory = "Tümü";
 
-function renderCategoryButtons() {
+function formatPhotoURL(url) {
+  if (!url) return "";
+  if (url.includes("drive.google.com")) {
+    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) return `https://lh3.googleusercontent.com/d/${match[1]}`;
+  }
+  return url;
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') { field += '"'; i++; }
+      else { quoted = !quoted; }
+    } else if (c === ',' && !quoted) { row.push(field); field = ""; }
+    else if ((c === '\n' || c === '\r') && !quoted) {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field);
+      if (row.some(v => v.trim() !== "")) rows.push(row);
+      row = []; field = "";
+    } else { field += c; }
+  }
+  row.push(field);
+  if (row.some(v => v.trim() !== "")) rows.push(row);
+  return rows;
+}
+
+function renderCategoryButtons(items) {
   const bar = document.getElementById("categoryBar");
   bar.innerHTML = "";
-  const categories = ["Tümü", ...new Set(catalogProducts.map(i => i.category))];
+  const categories = ["Tümü", ...new Set(items.map(i => i.category).filter(Boolean))];
   categories.forEach(cat => {
     const btn = document.createElement("button");
     btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
@@ -113,11 +145,52 @@ function renderCategoryButtons() {
   });
 }
 
-function initCatalog() {
+async function initCatalog() {
   const container = document.getElementById("products");
-  renderCategoryButtons();
+  const sheetMap = new Map();
+  const extraSheetItems = [];
+
+  try {
+    const response = await fetch(sheetURL + "&t=" + new Date().getTime());
+    if (response.ok) {
+      const csv = await response.text();
+      const rows = parseCSV(csv);
+      for (let i = 1; i < rows.length; i++) {
+        const cols = rows[i];
+        const name = (cols[0] || "").trim();
+        const category = (cols[1] || "").trim() || "Medikal Ürünler";
+        const description = (cols[2] || "").trim();
+        const rawPhoto = (cols[3] || "").trim();
+        const photo = formatPhotoURL(rawPhoto);
+        if (!name || !photo) continue;
+        sheetMap.set(rawPhoto.toLowerCase(), { name, category, description, photo });
+        extraSheetItems.push({ rawKey: rawPhoto.toLowerCase(), name, category, description, photo });
+      }
+    }
+  } catch (e) { console.warn("E-Tablo okunamadı."); }
+
+  const usedKeys = new Set();
+  const finalItems = [];
 
   catalogProducts.forEach(item => {
+    const key = item.photo.toLowerCase();
+    usedKeys.add(key);
+    if (sheetMap.has(key)) {
+      finalItems.push(sheetMap.get(key));
+    } else {
+      finalItems.push(item);
+    }
+  });
+
+  extraSheetItems.reverse().forEach(sItem => {
+    if (!usedKeys.has(sItem.rawKey)) {
+      finalItems.unshift(sItem);
+    }
+  });
+
+  renderCategoryButtons(finalItems);
+
+  finalItems.forEach(item => {
     const card = document.createElement("div");
     card.className = "card";
     card.dataset.category = item.category;
@@ -128,7 +201,6 @@ function initCatalog() {
     img.src = item.photo;
     img.alt = item.name;
     img.loading = "lazy";
-    // Depoda olmayan resim varsa kartı gizle (boş kart görünmesin)
     img.onerror = function() {
       card.dataset.broken = "true";
       card.style.display = "none";
@@ -152,7 +224,8 @@ function initCatalog() {
 
     const btn = document.createElement("a");
     btn.className = "btn";
-    const waText = `Merhaba, şu ürün için fiyat bilgisi alabilir miyim?\n\nÜrün: ${item.name}\nGörsel: ${baseSiteURL}${item.photo}`;
+    const fullImgLink = item.photo.startsWith("http") ? item.photo : (baseSiteURL + item.photo);
+    const waText = `Merhaba, şu ürün için fiyat bilgisi alabilir miyim?\n\nÜrün: ${item.name}\nGörsel: ${fullImgLink}`;
     btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(waText)}`;
     btn.target = "_blank";
     btn.rel = "noopener";
@@ -169,10 +242,7 @@ function filterProducts() {
   let visible = 0;
 
   cards.forEach(card => {
-    if (card.dataset.broken === "true") {
-      card.style.display = "none";
-      return;
-    }
+    if (card.dataset.broken === "true") { card.style.display = "none"; return; }
     const cardCat = card.dataset.category || "";
     const matchesCategory = (activeCategory === "Tümü") || (cardCat === activeCategory);
     const matchesSearch = card.innerText.toLocaleLowerCase("tr-TR").includes(q);
