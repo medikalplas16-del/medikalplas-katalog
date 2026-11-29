@@ -95,11 +95,13 @@ header p { margin: 6px 0 0; font-size: 14px; opacity: 0.9; }
   font-size: 16px;
   margin: 0 0 6px 0;
   line-height: 1.4;
+  color: #111;
 }
 .card p {
-  color: #666;
+  color: #555;
   font-size: 13px;
   margin: 0 0 12px 0;
+  line-height: 1.4;
 }
 .btn {
   display: block;
@@ -136,7 +138,7 @@ footer {
   <input
     id="search"
     type="search"
-    placeholder="Ürün adı veya kategori ara..."
+    placeholder="Ürün adı, marka veya kategori ara..."
     oninput="filterProducts()">
 
   <div class="categories" id="categoryBar"></div>
@@ -162,380 +164,41 @@ const baseSiteURL = "https://medikalplas16-del.github.io/medikalplas-katalog/";
 
 const catalogProducts = [
   {
-    "name": "Freshlife Emici Külot Yetişkin Hasta Bezi (L Büyük Boy, 30 Adet)",
+    "name": "Freshlife Emici Külot Yetişkin Hasta Bezi (L Büyük Boy • 30 Adet)",
     "category": "Hasta Bezi & Emici Külot",
-    "description": "L Büyük Boy • 30 Adet • Islaklık Göstergeli",
+    "description": "Bel Ölçüsü: 100-150 cm • Islaklık Göstergeli • Yüksek Emicilik",
     "photo": "freshlife-emici-kulot-l.png"
   },
   {
-    "name": "Freshlife Yetişkin Hasta Bezi (L Büyük Boy, 30 Adet)",
+    "name": "Freshlife Yetişkin Hasta Bezi (L Büyük Boy • 30 Adet)",
     "category": "Hasta Bezi & Emici Külot",
-    "description": "L Büyük Boy • 30 Adet • 5 Katmanlı Teknoloji",
+    "description": "Bel Ölçüsü: 100-150 cm • 5 Katmanlı Teknoloji • Islaklık Göstergeli",
     "photo": "freshlife-hasta-bezi-l.png"
   },
   {
-    "name": "Sleepy Medical Super 3 Yetişkin Hasta Bezi (XL, 30 Adet)",
+    "name": "Sleepy Medical Super 3 Yetişkin Hasta Bezi (XL • 30 Adet)",
     "category": "Hasta Bezi & Emici Külot",
-    "description": "XL Beden • 30 Adet • Ağır / İdrar Kaçırma İçin",
+    "description": "Bel Ölçüsü: 110-170 cm • Ağır / İdrar Kaçırma İçin • Gece Kullanımına Uygun",
     "photo": "sleepy-medical-super3-xl.png"
   },
   {
     "name": "Siyah Katlanabilir Akülü Tekerlekli Sandalye",
     "category": "Tekerlekli Sandalye",
-    "description": "Joystick Kontrollü • Katlanabilir Güçlü Şase",
+    "description": "Joystick Kontrollü • Katlanabilir Güçlü Şase • Amortisörlü Ön Teker",
     "photo": "akulu-tekerlekli-sandalye-siyah.png"
   },
   {
     "name": "Golfi Ekose Desenli Manuel Tekerlekli Sandalye",
     "category": "Tekerlekli Sandalye",
-    "description": "Refakatçi Frenli • Katlanabilir",
+    "description": "Refakatçi Frenli • Katlanabilir Çelik Gövde • Dolgu Tekerlek",
     "photo": "golfi-ekose-manuel-sandalye.png"
   },
   {
     "name": "Robooter Hafif Katlanabilir Akülü Tekerlekli Sandalye",
     "category": "Tekerlekli Sandalye",
-    "description": "Modern Tasarım • Alt Sepetli • Hafif Gövde",
+    "description": "Ergonomik Tasarım • Alt Eşya Sepetli • Kolay Katlanabilir",
     "photo": "robooter-hafif-akulu-sandalye.png"
   },
   {
     "name": "Uzaktan Kumandalı Katlanabilir Akülü Tekerlekli Sandalye",
-    "category": "Tekerlekli Sandalye",
-    "description": "Uzaktan Kumandalı • Katlanabilir",
-    "photo": "uzaktan-kumandali-akulu-sandalye.png"
-  },
-  {
-    "name": "Tiboo-Cath Hidrofilik Üriner Kateter (Su Sondası)",
-    "category": "Üroloji & Sonda",
-    "description": "Suyla Aktifleşen Kaygan Yüzey • Steril Tek Kullanımlık",
-    "photo": "tiboocath-hidrofilik-su-sondasi.png"
-  },
-  {
-    "name": "Tuvaletli Banyo Sandalyesi",
-    "category": "Banyo & Tuvalet Yardımcıları",
-    "description": "Yüksekliği Ayarlanabilir • Çıkarılabilir Kovalı • Tekerlekli",
-    "photo": "tuvaletli-banyo-sandalyesi.png"
-  },
-  {
-    "name": "Comfort Plus Çocuk Tekerlekli Sandalyesi",
-    "category": "Tekerlekli Sandalye",
-    "description": "Çocuklara Özel Tasarım • Emniyet Kemerli",
-    "photo": "comfort-plus-cocuk-tekerlekli-sandalye.png"
-  },
-  {
-    "name": "Tekerlekli Tuvalet Sandalyesi (Krom Gövde)",
-    "category": "Banyo & Tuvalet Yardımcıları",
-    "description": "Yüksekliği Ayarlanabilir • Çıkarılabilir Kovalı",
-    "photo": "tekerlekli-tuvalet-sandalyesi-krom.png"
-  },
-  {
-    "name": "Hidrolik Hasta Transfer ve Yürüme Destek Cihazı",
-    "category": "Hasta Bakım & Transfer",
-    "description": "Hidrolik Yükseklik Ayarlı • Frenli Tekerlek Sistemi",
-    "photo": "hidrolik-hasta-transfer-cihazi.png"
-  },
-  {
-    "name": "Rabir Külotlu İdrar Toplayıcı (Kadın / Erkek Unisex)",
-    "category": "Üroloji & Sonda",
-    "description": "2000 ml Torba Hediyeli • %0 BPA",
-    "photo": "rabir-kulotlu-idrar-toplayici.png"
-  },
-  {
-    "name": "Koltuklu Yürüme Arabası (Rollatör) - Kırmızı/Siyah",
-    "category": "Yürüme Destek Ürünleri",
-    "description": "Oturma Koltuklu • Eşya Sepetli • 120 kg Kapasiteli",
-    "photo": "koltuklu-yurume-arabasi-rollator-kirmizi.png"
-  },
-  {
-    "name": "Koltuk Değnekleri (Kanedyen / Kruk)",
-    "category": "Yürüme Destek Ürünleri",
-    "description": "Yükseklik Ayarlı • Alüminyum Gövde • Kaymaz Taban",
-    "photo": "koltuk-degnegi-kanedyen-aluminyum.png"
-  },
-  {
-    "name": "Sabit Yürüteç (Walker)",
-    "category": "Yürüme Destek Ürünleri",
-    "description": "Yükseklik Ayarlı • Alüminyum Gövde • 120 kg Kapasiteli",
-    "photo": "sabit-yurutec-walker.png"
-  },
-  {
-    "name": "Metal Şase Katlanabilir Manuel Tekerlekli Sandalye",
-    "category": "Tekerlekli Sandalye",
-    "description": "Çıkarılabilir Ayaklıklı • Katlanabilir Tasarım",
-    "photo": "metal-sase-manuel-tekerlekli-sandalye.png"
-  },
-  {
-    "name": "Comfort Plus Tekerlekli ve Frenli Yürüteç (Walker)",
-    "category": "Yürüme Destek Ürünleri",
-    "description": "Frenli Güvenli Kullanım • Yükseklik Ayarlı • 120 kg Kapasiteli",
-    "photo": "comfort-plus-tekerlekli-frenli-yurutec.png"
-  },
-  {
-    "name": "Varimed Açı Ayarlı Dizlik",
-    "category": "Ortopedi & Korse",
-    "description": "Açı Ayarlı Hareket Kontrolü • Standart Beden",
-    "photo": "varimed-aci-ayarli-dizlik.png"
-  },
-  {
-    "name": "Comfort Plus Hafif Katlanabilir Transfer Tekerlekli Sandalyesi",
-    "category": "Tekerlekli Sandalye",
-    "description": "Kompakt & Hafif Tasarım • Kolay Taşınabilir",
-    "photo": "comfort-plus-transfer-sandalyesi.png"
-  },
-  {
-    "name": "Mavi Tekerlekli Yürüme Arabası (Rollatör)",
-    "category": "Yürüme Destek Ürünleri",
-    "description": "Oturma Koltuklu • Eşya Sepetli • 120 kg Kapasiteli",
-    "photo": "mavi-tekerlekli-yurume-arabasi-rollator.png"
-  },
-  {
-    "name": "Alüminyum Koltuk Altı Değneği (Axillary)",
-    "category": "Yürüme Destek Ürünleri",
-    "description": "Yükseklik Ayarlı • Yumuşak Pedli • 120 kg Kapasiteli",
-    "photo": "aluminyum-koltuk-alti-degnegi.png"
-  },
-  {
-    "name": "Yeşil-Siyah Çelik Kasa Manuel Tekerlekli Sandalye",
-    "category": "Tekerlekli Sandalye",
-    "description": "Nefes Alan Kumaş • Katlanabilir Çelik Kasa",
-    "photo": "yesil-siyah-celik-kasa-manuel-sandalye.png"
-  },
-  {
-    "name": "Rüsch Silikon Sonda (Kateter)",
-    "category": "Üroloji & Sonda",
-    "description": "1 Aya (30 Gün) Kadar Kullanılabilir • Steril",
-    "photo": "rusch-silikon-sonda-kateter.png"
-  },
-  {
-    "name": "Case Boksör Kırığı Ateli (KB 434)",
-    "category": "Ortopedi & Korse",
-    "description": "El ve Bilek Desteği • Ayarlanabilir Cırt Bant • Tek Beden",
-    "photo": "case-boksor-kirigi-ateli.png"
-  },
-  {
-    "name": "Wicromed Dik Duruş (Posture Steep) Korsesi",
-    "category": "Ortopedi & Korse",
-    "description": "Omuz ve Sırt Desteği • Postür Düzeltici • Siyah",
-    "photo": "wicromed-dik-durus-korsesi.png"
-  },
-  {
-    "name": "Case Patella Destekli Dizlik (HB 5104)",
-    "category": "Ortopedi & Korse",
-    "description": "Diz Kapağı Desteği • Tek Beden",
-    "photo": "case-patella-destekli-dizlik.png"
-  },
-  {
-    "name": "Hi-Slip Plus Üriner Kateter Seti (Su Keseli)",
-    "category": "Üroloji & Sonda",
-    "description": "Tek Kullanımlık Hidrofilik Kateter • Su Keseli",
-    "photo": "hi-slip-plus-uriner-kateter-seti.png"
-  },
-  {
-    "name": "Sleepy Vücut Temizleme Mendili (XL, 50 Adet)",
-    "category": "Hasta Bakım & Hijyen",
-    "description": "50 Adet • Alkolsüz • Ultra Hassas Temizlik",
-    "photo": "sleepy-vucut-temizleme-mendili.png"
-  },
-  {
-    "name": "Varimed El Bilek Ateli",
-    "category": "Ortopedi & Korse",
-    "description": "Sağ-Sol Her İki Ele Uyumlu • Standart Beden",
-    "photo": "varimed-el-bilek-ateli.png"
-  },
-  {
-    "name": "Tiboocath Tek Kullanımlık Steril Üriner Kateter",
-    "category": "Üroloji & Sonda",
-    "description": "Steril Tek Kullanımlık • Yumuşak ve Esnek Yapı",
-    "photo": "tiboocath-steril-uriner-kateter.png"
-  }
-];
-
-let activeCategory = "Tümü";
-
-function formatPhotoURL(url) {
-  if (!url) return "";
-  if (url.includes("drive.google.com")) {
-    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
-    if (match && match[1]) return `https://lh3.googleusercontent.com/d/${match[1]}`;
-  }
-  return url;
-}
-
-function parseCSV(text) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (c === '"') {
-      if (quoted && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else {
-        quoted = !quoted;
-      }
-    } else if (c === ',' && !quoted) {
-      row.push(field);
-      field = "";
-    } else if ((c === '\n' || c === '\r') && !quoted) {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(field);
-      if (row.some(v => v.trim() !== "")) rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += c;
-    }
-  }
-  row.push(field);
-  if (row.some(v => v.trim() !== "")) rows.push(row);
-  return rows;
-}
-
-function createProductCard(item) {
-  // Fotoğrafı olmayan ürünü hiç oluşturma
-  if (!item.photo || item.photo.trim() === "") return null;
-
-  const card = document.createElement("div");
-  card.className = "card";
-  card.dataset.category = item.category || "";
-
-  const topWrapper = document.createElement("div");
-
-  const img = document.createElement("img");
-  img.src = item.photo;
-  img.alt = item.name;
-  img.loading = "lazy";
-  // Resim yüklenemezse tüm kartı gizle (boş kart görünmesin)
-  img.onerror = function() {
-    card.dataset.broken = "true";
-    card.style.display = "none";
-  };
-  topWrapper.appendChild(img);
-
-  if (item.category) {
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = item.category;
-    topWrapper.appendChild(badge);
-  }
-
-  const title = document.createElement("h3");
-  title.textContent = item.name;
-  topWrapper.appendChild(title);
-
-  if (item.description) {
-    const p = document.createElement("p");
-    p.textContent = item.description;
-    topWrapper.appendChild(p);
-  }
-
-  card.appendChild(topWrapper);
-
-  const btn = document.createElement("a");
-  btn.className = "btn";
-  const fullImgLink = item.photo.startsWith("http") ? item.photo : (baseSiteURL + item.photo);
-  const waText = `Merhaba, şu ürün için fiyat bilgisi alabilir miyim?\n\nÜrün: ${item.name}\nGörsel: ${fullImgLink}`;
-  btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(waText)}`;
-  btn.target = "_blank";
-  btn.rel = "noopener";
-  btn.textContent = "WhatsApp'tan Fiyat Sor";
-
-  card.appendChild(btn);
-  return card;
-}
-
-function renderCategoryButtons(allItems) {
-  const bar = document.getElementById("categoryBar");
-  bar.innerHTML = "";
-  const categories = ["Tümü", ...new Set(allItems.map(i => i.category).filter(Boolean))];
-
-  categories.forEach(cat => {
-    const btn = document.createElement("button");
-    btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
-    btn.textContent = cat;
-    btn.onclick = () => {
-      activeCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      filterProducts();
-    };
-    bar.appendChild(btn);
-  });
-}
-
-async function initCatalog() {
-  const container = document.getElementById("products");
-  const allItems = [...catalogProducts];
-  const existingNames = new Set(allItems.map(i => i.name.toLocaleLowerCase("tr-TR")));
-
-  // E-Tablodan sadece geçerli fotoğrafı olan yeni ürünleri en alta ekle
-  try {
-    const response = await fetch(sheetURL + "&t=" + new Date().getTime());
-    if (response.ok) {
-      const csv = await response.text();
-      const rows = parseCSV(csv);
-      for (let i = 1; i < rows.length; i++) {
-        const cols = rows[i];
-        const name = (cols[0] || "").trim();
-        const category = (cols[1] || "").trim();
-        const description = (cols[2] || "").trim();
-        const rawPhoto = (cols[3] || "").trim();
-        const photo = formatPhotoURL(rawPhoto);
-
-        // İsmi veya fotoğrafı olmayan satırları atla
-        if (!name || !photo) continue;
-        if (name.toLocaleLowerCase("tr-TR").includes("freshlife yetişkin hasta bezi")) continue;
-        if (!existingNames.has(name.toLocaleLowerCase("tr-TR"))) {
-          allItems.push({ name, category, description, photo });
-          existingNames.add(name.toLocaleLowerCase("tr-TR"));
-        }
-      }
-    }
-  } catch (e) {
-    console.warn("E-Tablo kontrolü atlandı.");
-  }
-
-  renderCategoryButtons(allItems);
-  allItems.forEach(item => {
-    const card = createProductCard(item);
-    if (card) container.appendChild(card);
-  });
-  filterProducts();
-}
-
-function filterProducts() {
-  const q = document.getElementById("search").value.toLocaleLowerCase("tr-TR").trim();
-  const cards = document.querySelectorAll("#products .card");
-  let visible = 0;
-
-  cards.forEach(card => {
-    if (card.dataset.broken === "true") {
-      card.style.display = "none";
-      return;
-    }
-
-    const cardCat = card.dataset.category || "";
-    const categoryText = cardCat.toLocaleLowerCase("tr-TR");
-    const cardText = card.innerText.toLocaleLowerCase("tr-TR");
-
-    const matchesCategory = (activeCategory === "Tümü") || (cardCat === activeCategory);
-    const matchesSearch = cardText.includes(q) || categoryText.includes(q);
-
-    if (matchesCategory && matchesSearch) {
-      card.style.display = "flex";
-      visible++;
-    } else {
-      card.style.display = "none";
-    }
-  });
-
-  document.getElementById("noResults").style.display = visible === 0 ? "block" : "none";
-}
-
-initCatalog();
-</script>
-
-</body>
-</html>
+    "category": "Tekerlekli
