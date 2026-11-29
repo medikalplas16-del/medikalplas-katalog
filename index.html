@@ -6,67 +6,91 @@
 <title>MedikalPlas Bursa Katalog</title>
 
 <style>
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6fa;
- color:#222
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: #222;
 }
-header{
- background:#123c72;
- color:white;
- padding:22px;
- text-align:center
+header {
+  background: #123c72;
+  color: white;
+  padding: 22px;
+  text-align: center;
 }
-header h1{margin:0}
-header p{margin:8px 0 0}
-.container{
- padding:15px;
- max-width:1100px;
- margin:auto
+header h1 { margin: 0; }
+header p { margin: 8px 0 0; }
+.container {
+  padding: 15px;
+  max-width: 1100px;
+  margin: auto;
 }
-#search{
- width:100%;
- padding:14px;
- box-sizing:border-box;
- border:1px solid #ccc;
- border-radius:10px;
- font-size:16px;
- margin:15px 0
+#search {
+  width: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 15px 0;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 15px;
 }
-.card{
- background:white;
- border-radius:12px;
- padding:12px;
- box-shadow:0 2px 8px #ddd
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.card img{
- width:100%;
- height:220px;
- object-fit:contain;
- background:white
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  background: white;
+  margin-bottom: 10px;
 }
-.card h3{font-size:18px}
-.card p{color:#555}
-.btn{
- display:block;
- background:#128c50;
- color:white;
- text-decoration:none;
- text-align:center;
- padding:12px;
- border-radius:9px;
- margin-top:12px
+.badge {
+  display: inline-block;
+  background: #e6eef8;
+  color: #123c72;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
 }
-footer{
- text-align:center;
- padding:25px;
- color:#555
+.card h3 {
+  font-size: 17px;
+  margin: 0 0 8px 0;
+}
+.card p {
+  color: #555;
+  font-size: 14px;
+  margin: 0 0 12px 0;
+}
+.btn {
+  display: block;
+  background: #128c50;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  padding: 12px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+.btn:hover {
+  background: #0e6f3f;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #555;
 }
 </style>
 </head>
@@ -74,222 +98,211 @@ footer{
 <body>
 
 <header>
-<h1>MedikalPlas Bursa</h1>
-<p>Sağlıkta Yanınızdayız!</p>
-<p>Medikal Ürünler Kataloğu</p>
+  <h1>MedikalPlas Bursa</h1>
+  <p>Sağlıkta Yanınızdayız!</p>
+  <p>Medikal Ürünler Kataloğu</p>
 </header>
 
 <div class="container">
 
-<input
- id="search"
- type="search"
- placeholder="Ürün adı veya kategori ara..."
- oninput="filterProducts()">
+  <input
+    id="search"
+    type="search"
+    placeholder="Ürün adı, açıklama veya kategori ara..."
+    oninput="filterProducts()">
 
-<div class="grid" id="products">
+  <p id="status" style="text-align:center; color:#555;">Ürünler yükleniyor...</p>
 
-<div class="card">
-<img src="IMG-20261125-WA0041.jpg" alt="Freshlife Hasta Bezi">
-<h3>Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet</h3>
-<p>Hasta bakım ürünü</p>
-<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
-</div>
+  <div class="grid" id="products">
 
-<div class="card">
-<img src="IMG-20261125-WA0016.jpg" alt="Freshlife Emici Külot">
-<h3>Freshlife Emici Külot – L Büyük Boy, 30 adet</h3>
-<p>Emici külot</p>
-<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
-</div>
+    <div class="card" data-category="Hasta bakım ürünü">
+      <div>
+        <img src="IMG-20261125-WA0041.jpg" alt="Freshlife Hasta Bezi" onerror="this.style.display='none'">
+        <span class="badge">Hasta bakım ürünü</span>
+        <h3>Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet</h3>
+        <p>Hasta bakım ürünü</p>
+      </div>
+      <a class="btn" href="https://wa.me/905559962017?text=Merhaba%2C%20Freshlife%20Yeti%C5%9Fkin%20Hasta%20Bezi%20%E2%80%93%20L%20B%C3%BCy%C3%BCk%20Boy%2C%2030%20adet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan bilgi al</a>
+    </div>
 
-<div class="card">
-<img src="IMG-20261125-WA0017.jpg" alt="Sleepy Medical Super 3">
-<h3>Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet</h3>
-<p>Hasta bakım ürünü</p>
-<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
-</div>
+    <div class="card" data-category="Emici külot">
+      <div>
+        <img src="IMG-20261125-WA0016.jpg" alt="Freshlife Emici Külot" onerror="this.style.display='none'">
+        <span class="badge">Emici külot</span>
+        <h3>Freshlife Emici Külot – L Büyük Boy, 30 adet</h3>
+        <p>Emici külot</p>
+      </div>
+      <a class="btn" href="https://wa.me/905559962017?text=Merhaba%2C%20Freshlife%20Emici%20K%C3%BClot%20%E2%80%93%20L%20B%C3%BCy%C3%BCk%20Boy%2C%2030%20adet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan bilgi al</a>
+    </div>
 
-</div>
+    <div class="card" data-category="Hasta bakım ürünü">
+      <div>
+        <img src="IMG-20261125-WA0017.jpg" alt="Sleepy Medical Super 3" onerror="this.style.display='none'">
+        <span class="badge">Hasta bakım ürünü</span>
+        <h3>Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet</h3>
+        <p>Hasta bakım ürünü</p>
+      </div>
+      <a class="btn" href="https://wa.me/905559962017?text=Merhaba%2C%20Sleepy%20Medical%20Super%203%20Hasta%20Bezi%20%E2%80%93%20XL%2C%2030%20adet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan bilgi al</a>
+    </div>
 
-<p id="status" style="text-align:center"></p>
-<p id="noResults" style="text-align:center;display:none">
-Aradığınız ürün bulunamadı.
-</p>
+  </div>
+
+  <p id="noResults" style="text-align:center; display:none; margin-top:20px;">
+    Aradığınız ürün bulunamadı.
+  </p>
 
 </div>
 
 <footer>
-<strong>MedikalPlas Bursa</strong><br>
-Sağlıkta Yanınızdayız!<br>
-0224 222 32 47
+  <strong>MedikalPlas Bursa</strong><br>
+  Sağlıkta Yanınızdayız!<br>
+  0224 222 32 47
 </footer>
 
 <script>
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx-IxhekEbv2f28l7XVe1Ju2RsjTlSWJIYz3mX9WTz7Ca2AtC4NPYWapRtooIfHg/pub?output=csv";
+const phone = "905559962017";
 
-const sheetURL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vRx-IxhekEbv2f28l7XVe1Ju2RsjTlSWJIYz3mX9WTz7Ca2AtC4NPYWapRtooIfHg/pub?output=csv";
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
 
-function parseCSV(text){
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
 
- const rows=[];
- let row=[];
- let field="";
- let quoted=false;
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (c === ',' && !quoted) {
+      row.push(field);
+      field = "";
+    } else if ((c === '\n' || c === '\r') && !quoted) {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field);
+      if (row.some(v => v.trim() !== "")) {
+        rows.push(row);
+      }
+      row = [];
+      field = "";
+    } else {
+      field += c;
+    }
+  }
 
- for(let i=0;i<text.length;i++){
-
-  const c=text[i];
-
-  if(c==='"'){
-
-   if(quoted && text[i+1]==='"'){
-    field+='"';
-    i++;
-   }else{
-    quoted=!quoted;
-   }
-
-  }else if(c===',' && !quoted){
-
-   row.push(field);
-   field="";
-
-  }else if((c==='\n'||c==='\r')&&!quoted){
-
-   if(c==='\r'&&text[i+1]==='\n')i++;
-
-   row.push(field);
-
-   if(row.some(v=>v.trim()!=="")){
+  row.push(field);
+  if (row.some(v => v.trim() !== "")) {
     rows.push(row);
-   }
-
-   row=[];
-   field="";
-
-  }else{
-
-   field+=c;
-
   }
- }
 
- row.push(field);
-
- if(row.some(v=>v.trim()!=="")){
-  rows.push(row);
- }
-
- return rows;
+  return rows;
 }
 
-async function loadSheet(){
+async function loadSheet() {
+  const statusEl = document.getElementById("status");
 
- try{
+  try {
+    const response = await fetch(sheetURL);
+    if (!response.ok) {
+      throw new Error("Bağlantı hatası");
+    }
 
-  const response=await fetch(sheetURL);
+    const csv = await response.text();
+    const rows = parseCSV(csv);
+    const container = document.getElementById("products");
 
-  if(!response.ok){
-   throw new Error("Bağlantı hatası");
+    for (let i = 1; i < rows.length; i++) {
+      const cols = rows[i];
+
+      const name = (cols[0] || "").trim();
+      const category = (cols[1] || "").trim();
+      const description = (cols[2] || "").trim();
+      const photo = (cols[3] || "").trim();
+
+      if (!name) continue;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.category = category;
+
+      const topWrapper = document.createElement("div");
+
+      if (photo) {
+        const img = document.createElement("img");
+        img.src = photo;
+        img.alt = name;
+        img.loading = "lazy";
+        img.onerror = function() {
+          this.style.display = "none";
+        };
+        topWrapper.appendChild(img);
+      }
+
+      if (category) {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = category;
+        topWrapper.appendChild(badge);
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = name;
+      topWrapper.appendChild(title);
+
+      if (description) {
+        const p = document.createElement("p");
+        p.textContent = description;
+        topWrapper.appendChild(p);
+      }
+
+      card.appendChild(topWrapper);
+
+      const btn = document.createElement("a");
+      btn.className = "btn";
+      const message = encodeURIComponent(`Merhaba, ${name} hakkında bilgi almak istiyorum.`);
+      btn.href = `https://wa.me/${phone}?text=${message}`;
+      btn.target = "_blank";
+      btn.rel = "noopener";
+      btn.textContent = "WhatsApp'tan bilgi al";
+
+      card.appendChild(btn);
+      container.appendChild(card);
+    }
+
+    filterProducts();
+    statusEl.style.display = "none";
+
+  } catch (e) {
+    statusEl.innerText = "Ek ürün listesi şu anda yüklenemedi.";
   }
-
-  const csv=await response.text();
-  const rows=parseCSV(csv);
-  const container=document.getElementById("products");
-
-  for(let i=1;i<rows.length;i++){
-
-   const cols=rows[i];
-
-   const name=(cols[0]||"").trim();
-   const category=(cols[1]||"").trim();
-   const description=(cols[2]||"").trim();
-   const photo=(cols[3]||"").trim();
-
-   if(!name)continue;
-
-   const card=document.createElement("div");
-   card.className="card";
-
-   if(photo){
-
-    const img=document.createElement("img");
-    img.src=photo;
-    img.alt=name;
-
-    img.onerror=function(){
-     this.style.display="none";
-    };
-
-    card.appendChild(img);
-   }
-
-   const title=document.createElement("h3");
-   title.textContent=name;
-   card.appendChild(title);
-
-   const p=document.createElement("p");
-   p.textContent=description||category;
-   card.appendChild(p);
-
-   const btn=document.createElement("a");
-   btn.className="btn";
-   btn.href="https://wa.me/905559962017";
-   btn.target="_blank";
-   btn.rel="noopener";
-   btn.textContent="WhatsApp'tan bilgi al";
-
-   card.appendChild(btn);
-
-   container.appendChild(card);
-  }
-
-  filterProducts();
-
-  document.getElementById("status").innerText="";
-
- }catch(e){
-
-  document.getElementById("status").innerText=
-  "Ürün listesi şu anda yüklenemedi.";
-
- }
 }
 
-function filterProducts(){
+function filterProducts() {
+  const q = document.getElementById("search").value.toLocaleLowerCase("tr-TR").trim();
+  const cards = document.querySelectorAll("#products .card");
+  let visible = 0;
 
- const q=document.getElementById("search")
- .value.toLocaleLowerCase("tr-TR").trim();
+  cards.forEach(card => {
+    const categoryText = (card.dataset.category || "").toLocaleLowerCase("tr-TR");
+    const cardText = card.innerText.toLocaleLowerCase("tr-TR");
 
- const cards=document.querySelectorAll("#products .card");
+    if (cardText.includes(q) || categoryText.includes(q)) {
+      card.style.display = "flex";
+      visible++;
+    } else {
+      card.style.display = "none";
+    }
+  });
 
- let visible=0;
-
- cards.forEach(card=>{
-
-  const text=card.innerText
-  .toLocaleLowerCase("tr-TR");
-
-  if(text.includes(q)){
-
-   card.style.display="";
-   visible++;
-
-  }else{
-
-   card.style.display="none";
-
-  }
-
- });
-
- document.getElementById("noResults").style.display=
- visible===0?"block":"none";
+  document.getElementById("noResults").style.display = visible === 0 ? "block" : "none";
 }
 
 loadSheet();
-
 </script>
 
 </body>
