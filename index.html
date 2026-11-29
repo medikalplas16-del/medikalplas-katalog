@@ -3,22 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedikalPlas Bursa | Ürün Kataloğu</title>
+<title>MedikalPlas Bursa Katalog</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#243247}
-header{background:linear-gradient(135deg,#123d72,#087bb9);color:white;padding:28px 16px;text-align:center}
-header h1{margin:0 0 10px}
-.container{max-width:1100px;margin:auto;padding:18px}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:20px}
-h2{color:#174a78}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:white;padding:16px;border-radius:16px;box-shadow:0 3px 12px #00000010}
-.card h3{color:#14558a}
-.card p{line-height:1.5;color:#566579}
-.product img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:10px}
-.btn{display:block;background:#159447;color:white;padding:13px;border-radius:10px;text-decoration:none;font-weight:bold;text-align:center;margin-top:12px}
-footer{background:#123d72;color:white;text-align:center;padding:25px;margin-top:30px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#222}
+header{background:#123c72;color:white;padding:22px;text-align:center}
+header h1{margin:0}
+header p{margin:8px 0 0}
+.container{padding:15px;max-width:1100px;margin:auto}
+input{width:100%;padding:14px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 8px #ddd}
+.card img{width:100%;height:220px;object-fit:contain;background:white}
+.card h3{font-size:18px}
+.card p{color:#555}
+.btn{display:block;background:#128c50;color:white;text-decoration:none;text-align:center;padding:12px;border-radius:9px;margin-top:12px}
+footer{text-align:center;padding:25px;color:#555}
 </style>
 </head>
 <body>
@@ -30,101 +29,90 @@ footer{background:#123d72;color:white;text-align:center;padding:25px;margin-top:
 </header>
 
 <div class="container">
-<input id="ara" placeholder="Ürün veya kategori ara..." oninput="ara()">
+<input id="search" placeholder="Ürün ara..." oninput="filterProducts()">
+<div class="grid" id="products">
 
-<h2>Hasta Altı Bezleri ve İnkontinans Ürünleri</h2>
-<p>Hasta altı bezleri, emici külotlar ve inkontinans ürünleri.</p>
-
-<div class="grid" id="urunler">
-
-<div class="card product">
-<img src="IMG-20261125-WA0041.jpg" alt="Freshlife Yetişkin Hasta Bezi">
+<div class="card">
+<img src="IMG-20261125-WA0041.jpg">
 <h3>Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet</h3>
-<a class="btn" href="https://wa.me/905559962017?text=Freshlife%20Yeti%C5%9Fkin%20Hasta%20Bezi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank">WhatsApp'tan Bilgi Al</a>
+<p>Hasta bakım ürünü</p>
+<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
 </div>
 
-<div class="card product">
-<img src="IMG-20261125-WA0016.jpg" alt="Freshlife Emici Külot">
+<div class="card">
+<img src="IMG-20261125-WA0016.jpg">
 <h3>Freshlife Emici Külot – L Büyük Boy, 30 adet</h3>
-<a class="btn" href="https://wa.me/905559962017?text=Freshlife%20Emici%20K%C3%BClot%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank">WhatsApp'tan Bilgi Al</a>
+<p>Emici külot</p>
+<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
 </div>
 
-<div class="card product">
-<img src="IMG-20261125-WA0017.jpg" alt="Sleepy Medical Super 3">
+<div class="card">
+<img src="IMG-20261125-WA0017.jpg">
 <h3>Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet</h3>
-<a class="btn" href="https://wa.me/905559962017?text=Sleepy%20Medical%20Hasta%20Bezi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank">WhatsApp'tan Bilgi Al</a>
+<p>Hasta bakım ürünü</p>
+<a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>
 </div>
 
 </div>
-
-<h2>Diğer Ürün Kategorilerimiz</h2>
-<div class="grid" id="kategoriler"></div>
-
+<p id="status" style="text-align:center"></p>
 </div>
 
 <footer>
 <strong>MedikalPlas Bursa</strong><br>
 Sağlıkta Yanınızdayız!<br>
-0224 222 32 47<br>
-<a style="color:white" href="https://wa.me/905559962017">WhatsApp ile İletişim</a>
+0224 222 32 47
 </footer>
 
 <script>
-const liste=[
-"Yara Bakım ve Pansuman Ürünleri",
-"Ortopedik Ürünler",
-"Varis ve Venöz Dolaşım Ürünleri",
-"Tansiyon Ölçüm Cihazları",
-"Şeker Ölçüm Ürünleri",
-"Ateş Ölçerler",
-"Nebülizatör ve Solunum Ürünleri",
-"Oksijen Cihazları",
-"Hasta Bakım Ürünleri",
-"Havalı Yataklar",
-"Tekerlekli Sandalyeler",
-"Yürüme Yardımcıları",
-"Banyo ve Tuvalet Yardımcıları",
-"Transfer Yardımcıları",
-"Muayene ve Klinik Sarf Malzemeleri",
-"Enjektör ve Enjeksiyon Ürünleri",
-"Damar Yolu ve İnfüzyon Ürünleri",
-"Üroloji Ürünleri",
-"Ostomi Ürünleri",
-"Cerrahi ve Steril Ürünler",
-" Hijyen ve Dezenfeksiyon",
-"İlk Yardım Ürünleri",
-"Fizik Tedavi ve Rehabilitasyon",
-"Termal ve Sıcak-Soğuk Uygulama Ürünleri",
-"Cilt Bakım ve Hasta Bakım Kozmetiği",
-"Elektrikli Medikal Cihazlar",
-"Muayene Cihazları",
-"Pulse Oksimetre ve Ölçüm Cihazları",
-"Anne ve Bebek Ürünleri",
-"Diş ve Ağız Bakım Ürünleri",
-"İşitme ve Yardımcı İletişim Ürünleri",
-"Görme Yardımcı Ürünleri",
-"Medikal Mobilyalar",
-"Medikal Yedek Parça ve Aksesuarlar",
-"Medikal Tekstil Ürünleri",
-"Tıbbi Atık ve Çevre Güvenliği"
-];
+const sheetURL="https://docs.google.com/spreadsheets/d/e/2PACX-1vTqPFQomJ4pM3LDhNgzNw5nyNUamZDvSiDJlSp2cIkJht295dksAVUOhEZ4aY6JKiys3tw_PVYLX7Gi/pub?output=csv";
 
-const alan=document.getElementById("kategoriler");
-liste.forEach(k=>{
-alan.innerHTML+=`
-<div class="card">
-<h3>${k}</h3>
-<p>Bu kategorideki ürünler hakkında bilgi almak için bize ulaşabilirsiniz.</p>
-<a class="btn" href="https://wa.me/905559962017?text=${encodeURIComponent(k+" hakkında bilgi almak istiyorum")}" target="_blank">WhatsApp'tan Bilgi Al</a>
-</div>`;
-});
+async function loadSheet(){
+ try{
+  const response=await fetch(sheetURL);
+  const csv=await response.text();
+  const rows=csv.split(/\r?\n/).filter(r=>r.trim());
+  const container=document.getElementById("products");
 
-function ara(){
-const q=document.getElementById("ara").value.toLowerCase();
-document.querySelectorAll(".card").forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
-});
+  for(let i=1;i<rows.length;i++){
+   const cols=rows[i].split(",");
+   if(cols.length<2)continue;
+
+   const name=(cols[0]||"").replace(/"/g,"").trim();
+   const category=(cols[1]||"").replace(/"/g,"").trim();
+   const description=(cols[2]||"").replace(/"/g,"").trim();
+   const photo=(cols[3]||"").replace(/"/g,"").trim();
+
+   if(!name)continue;
+
+   const card=document.createElement("div");
+   card.className="card";
+
+   if(photo){
+    card.innerHTML=`<img src="${photo}">
+    <h3>${name}</h3>
+    <p>${description||category}</p>
+    <a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>`;
+   }else{
+    card.innerHTML=`<h3>${name}</h3>
+    <p>${description||category}</p>
+    <a class="btn" href="https://wa.me/905559962017" target="_blank">WhatsApp'tan bilgi al</a>`;
+   }
+
+   container.appendChild(card);
+  }
+  document.getElementById("status").innerText="Ürün listesi kontrol edildi.";
+ }catch(e){
+  document.getElementById("status").innerText="Ürün listesi yüklenemedi.";
+ }
 }
+
+function filterProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(q)?"":"none";
+ });
+}
+loadSheet();
 </script>
 </body>
 </html>
