@@ -6,9 +6,16 @@
 <title>MedikalPlas Bursa - Ürün Kataloğu</title>
 <style>
 body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f3f6fa; color: #222; }
-header { background: #123c72; color: white; padding: 20px 15px; text-align: center; }
-header h1 { margin: 0; font-size: 24px; }
-header p { margin: 6px 0 0; font-size: 14px; opacity: 0.9; }
+header { background: #123c72; color: white; padding: 18px 15px; text-align: center; }
+.header-brand { display: inline-flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.header-logo { height: 64px; width: auto; background: white; padding: 6px 10px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.18); object-fit: contain; }
+.header-text { text-align: left; }
+header h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+header p { margin: 5px 0 0; font-size: 14px; opacity: 0.92; }
+@media (max-width: 480px) {
+  .header-text { text-align: center; }
+  .header-logo { height: 58px; }
+}
 .container { padding: 15px; max-width: 1100px; margin: auto; }
 #search { width: 100%; padding: 14px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 10px; font-size: 16px; margin-bottom: 12px; }
 .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 15px; }
@@ -27,8 +34,13 @@ footer { text-align: center; padding: 25px 15px; color: #555; font-size: 14px; }
 <body>
 
 <header>
-  <h1>MedikalPlas Bursa</h1>
-  <p>Sağlıkta Yanınızdayız! • Ürün Kataloğu</p>
+  <div class="header-brand">
+    <img src="78905.png" alt="MedikalPlas Bursa Logo" class="header-logo" onerror="this.style.display='none'">
+    <div class="header-text">
+      <h1>MedikalPlas Bursa</h1>
+      <p>Sağlıkta Yanınızdayız! • Ürün Kataloğu</p>
+    </div>
+  </div>
 </header>
 
 <div class="container">
@@ -63,15 +75,15 @@ const catalogProducts = [
   { name: "Comfort Plus Çocuk Tekerlekli Sandalyesi", category: "Tekerlekli Sandalye", description: "Çocuklara Özel Tasarım • Emniyet Kemerli", photo: "IMG-20261125-WA0033.jpg" },
   { name: "Metal Şase Katlanabilir Manuel Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Çıkarılabilir Ayaklıklı • Katlanabilir Tasarım", photo: "IMG-20261125-WA0034.jpg" },
   { name: "Yeşil-Siyah Çelik Kasa Manuel Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Nefes Alan Kumaş • Katlanabilir Çelik Kasa", photo: "IMG-20261125-WA0035.jpg" },
-  { name: "Coloplast kolostomi torbası  (30 Adet)", category: "Üroloji & Sonda ", description: "Pasta ve Adaptörleri", photo: "IMG-20261124-WA0016.jpg" },
+  { name: "Coloplast kolostomi torbası  (30 Adet)", category: "Üroloji & Sonda", description: "Pasta ve Adaptörleri", photo: "IMG-20261124-WA0016.jpg" },
   { name: "Varimed Varis Çorabı", category: "Yürüme Destek Ürünleri", description: "Joystick Kontrollü • Hafif Orta Yüksek basınç Diz altı Diz Üstü Külotlu", photo: "IMG-20261124-WA0017.jpg" },
   { name: "Hasta Karyolası Bütün Modelleriyle", category: "Medikal Ürünler", description: "Refakatçi Frenli • Antibakteriyel Plastik Aksam", photo: "IMG-20261124-WA0018.jpg" },
   { name: "Robooter Hafif Katlanabilir Akülü Tekerlekli Sandalye", category: "Tekerlekli Sandalye", description: "Ergonomik Tasarım • Alt Eşya Sepetli • Hafif Gövde", photo: "IMG-20261124-WA0020.jpg" },
-  { name: "Uzaktan Kumandalı Hasta transfer Cihazı Yeni Nesil XZ-Droid Modeli", category: "Tekerlekli Sandalye", description: "Uzaktan Kumanda Kontrollü • ", photo: "IMG-20261124-WA0021.jpg" },
+  { name: "Uzaktan Kumandalı Hasta transfer Cihazı Yeni Nesil XZ-Droid Modeli", category: "Tekerlekli Sandalye", description: "Uzaktan Kumanda Kontrollü", photo: "IMG-20261124-WA0021.jpg" },
   { name: "El Rehabilitasyon eldiveni", category: "Medikal Ürünler", description: "Kas gücünü Arttırmayı Destekler  • El ve Parmak Hareklerini Destekler", photo: "IMG-20261124-WA0022.jpg" },
-  { name: "Baklava Tipi Havalı Yatak", category: "Medikal Ürünler ", description: " 2 yıl Garantili • Motorlu ", photo: "IMG-20261124-WA0024.jpg" },
-  { name: "Omron M7 Tansiyon Aleti", category: "Medikal Ürünler", description: "Hasas Ölçüm • 5 Yıl Garantili ", photo: "IMG-20261124-WA0025.jpg" },
-  { name: "Boru Tipi Havalı Yatak", category: "Medikal Ürünler", description: " 100 kg Üzeri Hastalar İçin Uygun ", photo: "IMG-20261124-WA0026.jpg" },
+  { name: "Baklava Tipi Havalı Yatak", category: "Medikal Ürünler", description: "2 yıl Garantili • Motorlu", photo: "IMG-20261124-WA0024.jpg" },
+  { name: "Omron M7 Tansiyon Aleti", category: "Medikal Ürünler", description: "Hasas Ölçüm • 5 Yıl Garantili", photo: "IMG-20261124-WA0025.jpg" },
+  { name: "Boru Tipi Havalı Yatak", category: "Medikal Ürünler", description: "100 kg Üzeri Hastalar İçin Uygun", photo: "IMG-20261124-WA0026.jpg" },
   { name: "Koltuklu Yürüme Arabası (Rollatör) - Kırmızı/Siyah", category: "Yürüme Destek Ürünleri", description: "Oturma Koltuklu • Eşya Sepetli • 120 kg Kapasiteli", photo: "IMG-20261125-WA0022.jpg" },
   { name: "Koltuk Değnekleri (Kanedyen / Kruk)", category: "Yürüme Destek Ürünleri", description: "Yükseklik Ayarlı • Alüminyum Gövde • Kaymaz Taban", photo: "IMG-20261125-WA0023.jpg" },
   { name: "Sabit Yürüteç (Walker)", category: "Yürüme Destek Ürünleri", description: "Yükseklik Ayarlı • Hafif Alüminyum Gövde • 120 kg", photo: "IMG-20261125-WA0024.jpg" },
@@ -83,14 +95,14 @@ const catalogProducts = [
   { name: "Wicromed Dik Duruş (Posture Steep) Korsesi", category: "Ortopedi & Korse", description: "Omuz ve Sırt Desteği • Postür Düzeltici • Siyah", photo: "IMG-20261125-WA0031.jpg" },
   { name: "Case Patella Destekli Dizlik (HB 5104)", category: "Ortopedi & Korse", description: "Diz Kapağı (Patella) Desteği • Esnek Kumaş • Tek Beden", photo: "IMG-20261125-WA0036.jpg" },
   { name: "Hi-Slip Plus Üriner Kateter Seti (Su Keseli)", category: "Üroloji & Sonda", description: "Tek Kullanımlık Hidrofilik Kateter • Su Keseli Steril Set", photo: "IMG-20261125-WA0037.jpg" },
-  { name: "Tiboo-Cath Kendinden Jelli Sonda", category: "Üroloji & Sonda ", description: "Gelişim Medikal • Steril Tek Kullanımlık • Esnek Yapı", photo: "IMG-20261125-WA0038.jpg" },
+  { name: "Tiboo-Cath Kendinden Jelli Sonda", category: "Üroloji & Sonda", description: "Gelişim Medikal • Steril Tek Kullanımlık • Esnek Yapı", photo: "IMG-20261125-WA0038.jpg" },
   { name: "Case Patella Destekli Dizlik", category: "Ortopedi & Korse", description: "Sağ-Sol Her İki Ele Uyumlu • Standart Beden", photo: "IMG-20261125-WA0040.jpg" },
-  { name: "Freshlife Yetişkin Hasta Alt Bezi Bağlamalı", category: "Hastabezi & Emici Külot", description: "Tekstil Yüzey", photo: "IMG-20261125-WA0041.jpg" },
-  { name: "Varimed El Bilek Ateli ", category: "Ortopedi & Korse", description: "", photo: "IMG-20261125-WA0042.jpg" },
+  { name: "Freshlife Yetişkin Hasta Alt Bezi Bağlamalı", category: "Hasta Bezi & Emici Külot", description: "Tekstil Yüzey", photo: "IMG-20261125-WA0041.jpg" },
+  { name: "Varimed El Bilek Ateli", category: "Ortopedi & Korse", description: "", photo: "IMG-20261125-WA0042.jpg" },
   { name: "Sleepy Vücut Temizleme Havlusu", category: "Medikal Ürünler", description: "Perine Bölgesi Temizliği İçin Uygundur", photo: "IMG-20261125-WA0044.jpg" },
   { name: "Dik Duruş Korsesi (Sert plastik Balenli Posturex)", category: "Ortopedi & Korse", description: "Omurga Desteği • Nefes Alan Esnek Kumaş", photo: "IMG-20261125-WA0045.jpg" },
   { name: "Açı Ayarlı Dizlik", category: "Ortopedi & Korse", description: "Sabitleyici ve Açı Ayarlı Dizlik", photo: "IMG-20261125-WA0046.jpg" },
-  { name: "Boksör KırığıAteli (Standart Beden)", category: "Ortopedi & Korse", description: "Hafif Rahat Kullanım", photo: "IMG-20261125-WA0047.jpg" }
+  { name: "Boksör Kırığı Ateli (Standart Beden)", category: "Ortopedi & Korse", description: "Hafif Rahat Kullanım", photo: "IMG-20261125-WA0047.jpg" }
 ];
 
 let activeCategory = "Tümü";
@@ -130,7 +142,7 @@ function parseCSV(text) {
 function renderCategoryButtons(items) {
   const bar = document.getElementById("categoryBar");
   bar.innerHTML = "";
-  const categories = ["Tümü", ...new Set(items.map(i => i.category).filter(Boolean))];
+  const categories = ["Tümü", ...new Set(items.map(i => (i.category || "").trim()).filter(Boolean))];
   categories.forEach(cat => {
     const btn = document.createElement("button");
     btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
@@ -191,9 +203,10 @@ async function initCatalog() {
   renderCategoryButtons(finalItems);
 
   finalItems.forEach(item => {
+    const cleanCategory = (item.category || "").trim();
     const card = document.createElement("div");
     card.className = "card";
-    card.dataset.category = item.category;
+    card.dataset.category = cleanCategory;
 
     const topWrapper = document.createElement("div");
 
@@ -209,7 +222,7 @@ async function initCatalog() {
 
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = item.category;
+    badge.textContent = cleanCategory;
     topWrapper.appendChild(badge);
 
     const title = document.createElement("h3");
