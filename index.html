@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedikalPlas Bursa | Katalog</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f6fa;color:#17243a}
+header{background:linear-gradient(135deg,#123d72,#087bb9);color:white;padding:28px 15px;text-align:center}
+header h1{margin:0}
+.container{max-width:1100px;margin:auto;padding:18px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:20px}
+h2{color:#174a78}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:white;padding:18px;border-radius:14px;box-shadow:0 3px 10px #00000010}
+.card h3{color:#14558a;margin-top:0}
+.card p{line-height:1.5;color:#566579}
+.btn{display:inline-block;background:#159447;color:white;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+footer{background:#123d72;color:white;text-align:center;padding:25px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MedikalPlas Bursa</h1>
+<p>Sağlıkta Yanınızdayız!</p>
+<p>Medikal Ürünler Kataloğu</p>
+</header>
+
+<div class="container">
+<input id="search" placeholder="Ürün veya kategori ara..." oninput="ara()">
+
+<h2>Ürün Kategorileri</h2>
+<div class="grid" id="liste"></div>
+</div>
+
+<footer>
+<strong>MedikalPlas Bursa</strong><br><br>
+Sağlıkta Yanınızdayız!<br>
+0224 222 32 47<br><br>
+<a style="color:white" href="https://wa.me/905559962017">WhatsApp ile İletişim</a>
+</footer>
+
+<script>
+const kategoriler=[
+"Hasta Altı Bezleri ve İnkontinans Ürünleri",
+"Yara Bakım ve Pansuman Ürünleri",
+"Ortopedik Ürünler",
+"Varis ve Venöz Dolaşım Ürünleri",
+"Tansiyon Ölçüm Cihazları",
+"Şeker Ölçüm Ürünleri",
+"Ateş Ölçerler",
+"Nebülizatör ve Solunum Ürünleri",
+"Oksijen Cihazları",
+"Hasta Bakım Ürünleri",
+"Havalı Yataklar",
+"Tekerlekli Sandalyeler",
+"Yürüme Yardımcıları",
+"Banyo ve Tuvalet Yardımcıları",
+"Transfer Yardımcıları",
+"Muayene ve Klinik Sarf Malzemeleri",
+"Enjektör ve Enjeksiyon Ürünleri",
+"Damar Yolu ve İnfüzyon Ürünleri",
+"Üroloji Ürünleri",
+"Ostomi Ürünleri",
+" Cerrahi ve Steril Ürünler",
+"Hijyen ve Dezenfeksiyon",
+"İlk Yardım Ürünleri",
+"Fizik Tedavi ve Rehabilitasyon",
+"Termal ve Sıcak-Soğuk Uygulama Ürünleri",
+"Cilt Bakım ve Hasta Bakım Kozmetiği",
+"Elektrikli Medikal Cihazlar",
+"Muayene Cihazları",
+"Pulse Oksimetre ve Ölçüm Cihazları",
+"Anne ve Bebek Ürünleri",
+"Diş ve Ağız Bakım Ürünleri",
+"İşitme ve Yardımcı İletişim Ürünleri",
+"Görme Yardımcı Ürünleri",
+"Medikal Mobilyalar",
+"Medikal Yedek Parça ve Aksesuarlar",
+"Medikal Tekstil Ürünleri",
+"Tıbbi Atık ve Çevre Güvenliği"
+];
+
+const urunler=[
+"Freshlife Yetişkin Hasta Bezi – L Büyük Boy, 30 adet",
+"Freshlife Emici Külot – L Büyük Boy, 30 adet",
+"Sleepy Medical Super 3 Hasta Bezi – XL, 30 adet"
+];
+
+function whatsapp(metin){
+return "https://wa.me/905559962017?text="+encodeURIComponent(metin);
+}
+
+function ara(){
+const q=document.getElementById("search").value.toLocaleLowerCase("tr");
+render(q);
+}
+
+function render(q=""){
+const liste=document.getElementById("liste");
+liste.innerHTML="";
+
+kategoriler.filter(k=>k.toLocaleLowerCase("tr").includes(q))
+.forEach(k=>{
+let html="<div class='card'><h3>"+k+"</h3>";
+
+if(k==="Hasta Altı Bezleri ve İnkontinans Ürünleri"){
+html+="<p>Hasta altı bezleri, emici külotlar ve inkontinans ürünleri.</p>";
+urunler.forEach(u=>{
+html+="<div style='border-top:1px solid #eee;padding-top:12px;margin-top:12px'><strong>"+u+"</strong><p><a class='btn' href='"+whatsapp(u+" hakkında bilgi almak istiyorum")+"'>WhatsApp'tan Bilgi Al</a></p></div>";
+});
+}else{
+html+="<p>Bu kategorideki ürünler hakkında bilgi almak için bize ulaşabilirsiniz.</p>";
+html+="<a class='btn' href='"+whatsapp(k+" hakkında bilgi almak istiyorum")+"'>WhatsApp'tan Bilgi Al</a>";
+}
+html+="</div>";
+liste.innerHTML+=html;
+});
+}
+render();
+</script>
+</body>
+</html>
